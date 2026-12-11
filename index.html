@@ -136,8 +136,45 @@ button{cursor:pointer}
 .roles button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
 #roles{position:sticky;top:0;z-index:30;display:flex;justify-content:center;padding:8px;background:var(--bg)}
 @media(min-width:520px){#roles{position:fixed;top:12px;left:50%;transform:translateX(-50%);padding:0;background:none}}
-.splash{flex:1;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:40px 24px 28px}
-.splash img{width:min(300px,80%);margin:auto}
+.splash{flex:1;position:relative;overflow:hidden;background:var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:40px 24px 28px}
+.splash>*{position:relative}
+.sp-logo{flex:1;display:grid;place-items:center}
+.lg{position:relative;width:min(300px,80%);aspect-ratio:1400/410}
+.lg img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:lighten}
+.lg .bar{clip-path:inset(0 91.2% 0 5.2%);animation:lgBar .55s cubic-bezier(.2,.8,.2,1) .1s both}
+.lg .dd{clip-path:inset(0 80.4% 0 9.9%);animation:lgD .6s cubic-bezier(.2,.9,.25,1.15) .4s both,lgPush 4.5s ease-in-out 3s infinite}
+.lg .ln{clip-path:inset(0 71.5% 0 19.9%);animation:lgLn .45s ease-out .85s both,lgRun 1.6s ease-in-out 2.6s infinite}
+.lg .wd{clip-path:inset(0 4.6% 38% 32.8%);animation:lgWd 1s cubic-bezier(.6,0,.2,1) 1.05s both}
+.lg .tg{clip-path:inset(70% 0 0 32.8%);animation:lgTg .6s ease 2s both}
+@keyframes lgBar{from{opacity:0;transform:translateY(22%)}}
+@keyframes lgD{from{opacity:0;transform:translateX(-6%)}}
+@keyframes lgLn{from{clip-path:inset(0 80.1% 0 19.9%)}}
+@keyframes lgRun{0%,100%{transform:none;opacity:1}45%{transform:translateX(1.6%);opacity:.35}55%{transform:translateX(-1%);opacity:.35}}
+@keyframes lgPush{0%,86%,100%{transform:none}92%{transform:translateX(1.2%)}}
+@keyframes lgWd{from{clip-path:inset(0 67.2% 38% 32.8%)}}
+@keyframes lgTg{from{opacity:0;transform:translateY(12%)}}
+.sp-act{display:flex;flex-direction:column;gap:14px;text-align:center}
+.sp-act>*{animation:fadeUp .6s ease both}
+.sp-act>*:nth-child(1){animation-delay:2.1s}.sp-act>*:nth-child(2){animation-delay:2.25s}.sp-act>*:nth-child(3){animation-delay:2.4s}
+.cfab{position:absolute;top:18px;inset-inline-end:18px;z-index:2;width:48px;height:48px;border-radius:16px;border:1px solid rgba(237,229,211,.35);background:rgba(237,229,211,.08);color:#EDE5D3;display:grid;place-items:center;animation:fadeUp .6s ease 2.4s both}
+.cfab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cfab .pl{position:absolute;top:-6px;inset-inline-start:-6px;width:20px;height:20px;border-radius:50%;background:#EDE5D3;color:#0E1E26;font:700 15px/20px Inter,sans-serif;text-align:center;box-shadow:0 0 0 3px var(--navy)}
+.cfab:active{transform:scale(.92)}
+@keyframes logoIn{0%{opacity:0;transform:scale(.72) translateY(14px);filter:blur(8px)}60%{opacity:1;filter:blur(0)}100%{transform:none}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes glow{50%{transform:scale(1.12);opacity:.75}}
+@keyframes ring{0%{transform:scale(.6);opacity:0}25%{opacity:1}100%{transform:scale(2.3);opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes plus{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.25)}}
+#view.enter .main>*,#view.enter .hero,#view.enter .foot{animation:fadeUp .38s cubic-bezier(.2,.8,.2,1) both}
+#view.enter .main>*:nth-child(2){animation-delay:.04s}#view.enter .main>*:nth-child(3){animation-delay:.08s}#view.enter .main>*:nth-child(4){animation-delay:.12s}#view.enter .main>*:nth-child(5){animation-delay:.16s}#view.enter .main>*:nth-child(n+6){animation-delay:.2s}
+.btn,.card,.opt,.tile,.chip,.add,.pc{transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease}
+.btn:active:not(:disabled),.opt:active,.tile:active,.chip:active,.add:active,button.card:active{transform:scale(.97)}
+.add:active{transform:scale(.85) rotate(90deg)}
+.steps li.now .dot{animation:pl 1.6s ease-out infinite}
+.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
 </style>
 <div id="roles"></div><div class="stage"><div class="phone"><div class="btns"><i style="left:-4px;top:150px;height:32px"></i><i style="left:-4px;top:210px;height:62px"></i><i style="left:-4px;top:286px;height:62px"></i><i style="right:-4px;top:230px;height:96px"></i></div>
 <div class="screen" id="screen"><div class="island"></div><div class="sbar"><span id="clock">9:41</span><span style="display:flex;gap:6px;align-items:center"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.2 2.5L15.6 3.3A11 11 0 0 0 .4 3.3l1.4 1.4A8.8 8.8 0 0 1 8 2.2zm0 3.6c1.4 0 2.7.5 3.6 1.5l1.5-1.5a7.2 7.2 0 0 0-10.2 0l1.5 1.5c.9-1 2.2-1.5 3.6-1.5zM8 9.4l2-2a2.8 2.8 0 0 0-4 0z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="17" height="8" rx="1.8"/><path d="M25 4v4a2 2 0 0 0 0-4z" opacity=".5"/></svg></span></div>
@@ -258,7 +295,22 @@ Object.assign(T.en, { acceptPart:'Accept available', haveIt:'Tick what you have'
   vehicle:'Vehicle', moto:'Motorcycle', docs:'Documents', dId:'National ID', dLic:'Driving licence', dVeh:'Vehicle licence', dRec:'Criminal record certificate', valid:'Valid', support:'Support', supportBtn:'Contact Denzora support', supportMsg:'Connecting you to Denzora support…',
   assigning:'Assigning a courier…', handOtp:'Delivery code', handOtpHint:'Tell it to the courier on arrival', delay:'Short delay: Denzora is following up with the courier', waitPick:'Waiting for the courier', courierComing:'Courier on the way', courierHere:'Courier is here; check the code', handed:'Handed to courier', issueBy:'Courier reported', fixed:'Fixed — ready to hand over', youCourier:'You', declinedJob:'You declined; another courier took it.', toClinicL:'Drop-off point', viaDenzora:'Calls go through Denzora'
 });
+Object.assign(T.ar, { signIn:'دخول أو حساب جديد', joinCourier:'انضم لدنزورا كمندوب', courierLoginSub:'سجّل برقم موبايلك عشان تشتغل مع دنزورا كمندوب.', supMode:'وضع المورد', supOn:'مفعّل من دنزورا', supModeTxt:'دنزورا فعّلت وضع المورد على حسابك بعد التعاقد. تقدر تستقبل طلبات منطقتك وتدير مخزونك من هنا.', trWalNote:'في الخطوة الجاية هيظهر لك رقم محفظة دنزورا تحوّل عليه، وبعدها ترفع صورة التحويل.', trIpaNote:'في الخطوة الجاية هيظهر لك رقم موبايل دنزورا على إنستاباي تحوّل عليه، وبعدها ترفع صورة التحويل.', trWalT:'التحويل من المحفظة', trIpaT:'التحويل بإنستاباي', trSend:'حوّل المبلغ ده بالظبط', trToWal:'على رقم محفظة دنزورا', trToIpa:'على رقم موبايل دنزورا في إنستاباي', copy:'نسخ', copied:'الرقم اتنسخ', trName:'اسم المستلم', trRef:'اكتب الكود ده في ملاحظة التحويل', trProof:'صورة التحويل', trUpload:'ارفع صورة التحويل', trChange:'غيّر الصورة', trAfter:'بعد ما ترفع الصورة، فريق دنزورا بيراجع التحويل ويأكّد الطلب، وبعدها الطلب بيتبعت للمورد.', trDemo:'محاكاة: الرقم ده تجريبي، ومتحوّلش عليه فلوس حقيقية. ارفع أي صورة للتجربة.', trSent:'حوّلت — ابعت الطلب', payOk:'دنزورا أكّدت التحويل، وطلبك بيتجهّز.', c_payrev:'بنراجع التحويل', c_payrevTxt:'فريق دنزورا بيطابق المبلغ والكود مع حساب دنزورا. الطلب هيتأكد أول ما التحويل يتطابق.',
+  rSupplier:'مورد 1', rSupplier2:'مورد 2', areaSup:'مورد المنطقة', setQty:'حدّد الكمية المتاحة عندك من كل صنف', needed:'المطلوب', fromNext:'الجزء ده اتحوّل لك من مورد تاني', partNote:'الكمية الناقصة هتتحوّل تلقائي لأقرب مورد تاني، والعيادة هتستلم الطلب كامل في توصيلة واحدة.', partNoteB:'الكمية اللي مش عندك هتتبلّغ للعيادة ويترجع لها تمنها.', partSentB:'اتقبل المتاح، والناقص هيترجع تمنه للعيادة.', declinedB:'رفضت الجزء ده.',
+  c_prep:'جاري تجهيز طلبك', c_collect:'المندوب بيجمع طلبك، وهيظهر على الخريطة أول ما يتحرك ناحيتك.', c_short:'أصناف مش متوفرة دلوقتي', c_refund:'هيترجع لك', c_cancel:'الطلب اتلغى', c_cancelTxt:'الأصناف دي مش متوفرة دلوقتي في منطقتك، والمبلغ كله هيترجع لك.',
+  cNum:'رقم البطاقة', cName:'الاسم على البطاقة', cExp:'تاريخ الانتهاء', wNum:'رقم المحفظة', wHint:'هيوصلك كود تأكيد على الرقم ده.', ipaAddr:'عنوان إنستاباي', ipaHint:'هيوصلك طلب دفع على تطبيق إنستاباي توافق عليه.',
+  verifyPay:'تأكيد الدفع', merchant:'التاجر', amount:'المبلغ', otp3ds:'البنك بعت كود تحقق من 6 أرقام على رقم الموبايل المسجّل للبطاقة.', otpWal:'بعتنا كود تحقق من 6 أرقام على رقم المحفظة.', confirmPay:'تأكيد الدفع', ipaWait:'مستنيين موافقتك على طلب الدفع في تطبيق إنستاباي…', ipaDone:'وافقت على الطلب',
+  eNum:'رقم البطاقة مش صحيح.', eName:'اكتب الاسم زي ما هو على البطاقة.', eExp:'تاريخ الانتهاء لازم يكون بالشكل MM/YY.', eExpOld:'البطاقة دي منتهية.', eCvv:'الـ CVV لازم يكون 3 أو 4 أرقام.', eWal:'رقم المحفظة لازم يكون 11 رقم ويبدأ بـ 01.', eIpa:'عنوان إنستاباي لازم ينتهي بـ ‎@instapay.',
+  mockPay:'دفع تجريبي: مفيش أي مبلغ بيتخصم، ومفيش بيانات بتتبعت أو بتتحفظ. للتجربة: البطاقة 4242 4242 4242 4242 وأي تاريخ جاي وأي CVV، وكود التحقق 123456.' });
+Object.assign(T.en, { signIn:'Sign in or create an account', joinCourier:'Join Denzora as a courier', courierLoginSub:'Sign in with your mobile number to work with Denzora as a courier.', supMode:'Supplier mode', supOn:'Enabled by Denzora', supModeTxt:'Denzora enabled supplier mode on your account after signing the contract. Receive orders for your area and manage stock from here.', trWalNote:'Next you will see Denzora’s wallet number to transfer to, then you upload a screenshot of the transfer.', trIpaNote:'Next you will see Denzora’s InstaPay mobile number to transfer to, then you upload a screenshot of the transfer.', trWalT:'Wallet transfer', trIpaT:'InstaPay transfer', trSend:'Transfer exactly', trToWal:'to Denzora’s wallet number', trToIpa:'to Denzora’s InstaPay mobile number', copy:'Copy', copied:'Number copied', trName:'Recipient name', trRef:'Write this code in the transfer note', trProof:'Transfer screenshot', trUpload:'Upload transfer screenshot', trChange:'Change image', trAfter:'After you upload it, Denzora checks the transfer and confirms the order; then it goes to the supplier.', trDemo:'Simulation: this number is a demo; do not send real money. Upload any image to try it.', trSent:'I transferred — send order', payOk:'Denzora confirmed your transfer; your order is being prepared.', c_payrev:'Checking your transfer', c_payrevTxt:'Denzora is matching the amount and code with its account. The order is confirmed as soon as it matches.',
+  rSupplier:'Supplier 1', rSupplier2:'Supplier 2', areaSup:'Area supplier', setQty:'Set the quantity you have of each item', needed:'Needed', fromNext:'This part was passed to you by another supplier', partNote:'The missing quantity moves automatically to the next nearest supplier; the clinic still gets one complete delivery.', partNoteB:'Whatever you do not have is reported to the clinic and refunded.', partSentB:'Accepted what you have; the rest is refunded to the clinic.', declinedB:'You declined this part.',
+  c_prep:'Preparing your order', c_collect:'The courier is collecting your order and appears on the map once heading to you.', c_short:'Items not available right now', c_refund:'Refunded to you', c_cancel:'Order cancelled', c_cancelTxt:'These items are not available in your area right now; the full amount is refunded.',
+  cNum:'Card number', cName:'Name on card', cExp:'Expiry date', wNum:'Wallet number', wHint:'A confirmation code is sent to this number.', ipaAddr:'InstaPay address', ipaHint:'You get a payment request in the InstaPay app to approve.',
+  verifyPay:'Confirm payment', merchant:'Merchant', amount:'Amount', otp3ds:'Your bank sent a 6-digit code to the mobile number linked to the card.', otpWal:'We sent a 6-digit code to your wallet number.', confirmPay:'Confirm payment', ipaWait:'Waiting for you to approve the request in the InstaPay app…', ipaDone:'I approved it',
+  eNum:'Card number is not valid.', eName:'Enter the name as shown on the card.', eExp:'Expiry must be MM/YY.', eExpOld:'This card has expired.', eCvv:'CVV must be 3 or 4 digits.', eWal:'Wallet number must be 11 digits starting with 01.', eIpa:'InstaPay address must end with @instapay.',
+  mockPay:'Demo payment: nothing is charged and no details are sent or stored. Test card 4242 4242 4242 4242, any future date, any CVV; verification code 123456.' });
 const AREA = { nasr: ['مدينة نصر', 'Nasr City'], heliopolis: ['مصر الجديدة', 'Heliopolis'], maadi: ['المعادي', 'Maadi'], fifth: ['التجمع الخامس', 'Fifth Settlement'], dokki: ['الدقي', 'Dokki'] };
+const SUPN = { p: { name: 'Road 9 Dental Store', ar: 'زهراء المعادي', en: 'Zahraa El Maadi' }, b: { name: 'Degla Dental Supply', ar: 'دجلة', en: 'Degla' } };
 const PICK = { p: { ar: 'المعادي — زهراء المعادي', en: 'Maadi — Zahraa El Maadi', km: 2.4, drop: 3.6 }, b: { ar: 'المعادي — دجلة', en: 'Maadi — Degla', km: 3.1, drop: 4.2 } };
 const SEED = [[0, 'nasr', 55, 42, '10:15'], [0, 'heliopolis', 40, 51, '12:40'], [0, 'fifth', 55, 38, '14:05'], [1, 'dokki', 55, 47, '11:20'], [1, 'maadi', 40, 35, '16:10'], [2, 'nasr', 55, 44, '09:50'], [2, 'heliopolis', 55, 40, '13:30'], [2, 'maadi', 40, 33, '18:05'], [3, 'fifth', 55, 49, '12:15'], [4, 'dokki', 40, 56, '10:40'], [4, 'maadi', 55, 31, '15:20'], [5, 'heliopolis', 55, 45, '11:05']];
 const CAT = {}, SUB = {};
@@ -268,10 +320,10 @@ const BY = Object.fromEntries(P.map((p) => [p.id, p]));
 const TOP = ['C-K Ject Needle', 'Brilliant Flow Syringe', 'Dental Gauze', 'Latex Gloves Powder Free', 'JK Sodium Hypochlorite 5%', 'Meta Biomed Paper Points']
   .map((n) => P.find((p) => p.en === n)).filter(Boolean);
 
-let S = { route: 'splash', lang: 'ar', theme: 'auto', role: 'clinic', cOnline: true, trips: [], chk: {}, prob: '', off: {}, recv: true, sf: '', sq: '', hist: [], cart: [], orders: [], type: 'urgent', pay: 'card', q: '', nurse: true, supAs: 'primary' };
-try { const s = JSON.parse(localStorage.getItem('dz-sim') || 'null'); if (s) Object.assign(S, { lang: s.lang, theme: s.theme || 'auto', cOnline: s.cOnline ?? true, trips: s.trips || [], off: s.off || {}, recv: s.recv ?? true, cart: s.cart || [], orders: s.orders || [], nurse: s.nurse ?? true }); } catch (e) {}
-S.orders.forEach((o) => { if (o.status === 'ready') { o.status = 'accepted'; o.ready = true; } if (o.status === 'picked' && o.prog != null && !o.courier) { o.status = 'delivered'; } o.otp = o.otp || String(1000 + Math.floor(Math.random() * 9000)); });
-const save = () => { try { localStorage.setItem('dz-sim', JSON.stringify({ lang: S.lang, theme: S.theme, cOnline: S.cOnline, trips: S.trips, off: S.off, recv: S.recv, cart: S.cart, orders: S.orders, nurse: S.nurse })); } catch (e) {} };
+let S = { route: 'splash', lang: 'ar', theme: 'auto', role: 'clinic', cOnline: true, trips: [], chk: {}, prob: '', off: {}, recv: true, recvs: { p: true, b: true }, sf: '', sq: '', hist: [], cart: [], orders: [], type: 'urgent', pay: 'card', q: '', nurse: true, supAs: 'primary' };
+try { const s = JSON.parse(localStorage.getItem('dz-sim') || 'null'); if (s) Object.assign(S, { lang: s.lang, theme: s.theme || 'auto', cOnline: s.cOnline ?? true, trips: s.trips || [], off: s.off || {}, recvs: s.recvs || { p: s.recv ?? true, b: true }, supAccess: s.supAccess || '', cart: s.cart || [], orders: s.orders || [], nurse: s.nurse ?? true }); } catch (e) {}
+S.orders = S.orders.filter((o) => o.give || o.stage !== undefined); S.orders.forEach((o) => { if (o.status === 'ready') { o.status = 'accepted'; o.ready = true; } if (o.status === 'picked' && o.prog != null && !o.courier) { o.status = 'delivered'; } o.otp = o.otp || String(1000 + Math.floor(Math.random() * 9000)); });
+const save = () => { try { localStorage.setItem('dz-sim', JSON.stringify({ lang: S.lang, theme: S.theme, cOnline: S.cOnline, trips: S.trips, off: S.off, recvs: S.recvs, supAccess: S.supAccess, cart: S.cart, orders: S.orders, nurse: S.nurse })); } catch (e) {} };
 const t = (k) => T[S.lang][k];
 const name = (p) => (S.lang === 'ar' ? p.ar : p.en);
 const title = (p, v) => name(p) + (v && v.label ? ' ' + v.label : '');
@@ -280,7 +332,7 @@ const money = (n) => { const s = n.toLocaleString('en-US', { minimumFractionDigi
 const r2 = (n) => Math.round(n * 100) / 100;
 
 function go(route, extra = {}) { if (S.route !== route || extra.pid) S.hist.push({ route: S.route, cat: S.cat, sub: S.sub, pid: S.pid, vi: S.vi, oc: S.oc }); Object.assign(S, { route }, extra); render(); document.getElementById('view').scrollTop = 0; }
-function back() { const h = S.hist.pop(); if (h) Object.assign(S, h); else S.route = 'home'; render(); }
+function back() { const h = S.hist.pop(); if (h) Object.assign(S, h); else S.route = ['login', 'otp'].includes(S.route) ? (S.route === 'otp' ? 'login' : 'splash') : S.route === roleHome() ? 'splash' : roleHome(); render(); }
 let toastT; function toast(msg) { document.querySelector('.toast')?.remove(); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = msg; document.getElementById('app').appendChild(d); clearTimeout(toastT); toastT = setTimeout(() => d.remove(), 2600); }
 
 const isDark = () => S.theme === 'dark' || (S.theme === 'auto' && (document.documentElement.dataset.theme === 'dark' || (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches)));
@@ -294,7 +346,8 @@ function quote(items, type) {
 }
 function addToCart(pid, vi, qty) { const c = S.cart.find((x) => x.pid === pid && x.vi === vi); if (c) c.qty = Math.min(99, c.qty + qty); else S.cart.push({ pid, vi, qty }); save(); toast(t('added')); render(); }
 
-const topbar = (h, withBack = true, right = '') => `<header class="top">${withBack ? `<button class="ib" data-a="back" aria-label="back">${svg(S.lang === 'ar' ? UI.back : '<path d="m15 18-6-6 6-6"/>')}</button>` : ''}<h1>${h}</h1>${right}</header>`;
+const backBtn = () => `<button class="ib" data-a="back" aria-label="${S.lang === 'ar' ? 'رجوع' : 'Back'}">${svg(S.lang === 'ar' ? UI.back : '<path d="m15 18-6-6 6-6"/>')}</button>`;
+const topbar = (h, withBack = true, right = '') => `<header class="top">${backBtn()}<h1>${h}</h1>${right}</header>`;
 const nav = (cur) => `<nav class="nav" aria-label="main">${[['home', UI.home, t('nHome')], ['cats', UI.grid, t('nCats')], ['cart', UI.cart, t('nCart')], ['orders', UI.list, t('nOrders')], ['account', UI.user, t('nAcc')]]
   .map(([r, ic, l]) => `<button data-go="${r}" ${cur === r ? 'aria-current="page"' : ''}>${svg(ic)}${l}${r === 'cart' && cartCount() ? `<span class="badge">${cartCount()}</span>` : ''}</button>`).join('')}</nav>`;
 function card(p) {
@@ -306,16 +359,18 @@ function card(p) {
 }
 
 const V = {
-  splash: () => `<div class="splash"><img src="data:image/png;base64,${LOGO.full}" alt="Denzora"><div style="display:flex;flex-direction:column;gap:14px;text-align:center"><p style="margin:0;color:#C9D2D6">${t('tagline')}</p><button class="btn" style="background:#EDE5D3;color:#0E1E26" data-role="clinic">${t('asClinic')}</button><button class="btn" style="background:transparent;color:#EDE5D3;border:1px solid #EDE5D3" data-role="supplier">${t('asSupplier')}</button><button class="btn" style="background:transparent;color:#EDE5D3;border:1px solid rgba(237,229,211,.45)" data-role="courier">${t('asCourier')}</button>
+  splash: () => `<div class="splash"><button class="cfab" data-role="courier" aria-label="${esc(t('joinCourier'))}" title="${esc(t('joinCourier'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M5.5 17h5l3-6h3l2 6"/><path d="M13.5 11 12 7h-2.5"/><path d="M16.5 11h2.5"/></svg><span class="pl" aria-hidden="true">+</span></button>
+    <div class="sp-logo"><div class="lg" role="img" aria-label="Denzora">${["bar", "dd", "ln", "wd", "tg"].map((c) => `<img class="${c}" src="data:image/png;base64,${LOGO.full}" alt="">`).join("")}</div></div>
+    <div class="sp-act"><p style="margin:0;color:#C9D2D6">${t('tagline')}</p><button class="btn" style="background:#EDE5D3;color:#0E1E26" data-role="clinic">${t('signIn')}</button>
     <button class="link" style="color:#C9D2D6" data-a="lang">${S.lang === 'ar' ? 'English' : 'العربية'}</button></div></div>`,
-  login: () => `${topbar('', false)}<div class="main"><img src="data:image/png;base64,${LOGO.mark}" alt="" style="width:56px;height:56px;border-radius:14px"><h2 style="margin:0;font-size:26px">${t('hi')}</h2><p class="muted" style="margin:0">${S.role === 'supplier' ? t('supLoginSub') : S.role === 'courier' ? t('courierLoginSub') : t('loginSub')}</p>
-    <label class="field">${t('phone')}<div style="display:flex;gap:8px;direction:ltr"><span class="field"><input value="+20" disabled style="width:70px;text-align:center"></span><input id="ph" inputmode="tel" class="en" style="flex:1;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px" value="${S.role === 'supplier' ? '100 000 0011' : S.role === 'courier' ? '100 000 0021' : '100 000 0001'}"></div></label>
+  login: () => `${topbar('', false)}<div class="main"><img src="data:image/png;base64,${LOGO.mark}" alt="" style="width:56px;height:56px;border-radius:14px"><h2 style="margin:0;font-size:26px">${t('hi')}</h2><p class="muted" style="margin:0">${S.role === 'courier' ? t('courierLoginSub') : t('loginSub')}</p>
+    <label class="field">${t('phone')}<div style="display:flex;gap:8px;direction:ltr"><span class="field"><input value="+20" disabled style="width:70px;text-align:center"></span><input id="ph" inputmode="tel" class="en" style="flex:1;height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px" value="${S.role === 'supplier2' ? '100 000 0012' : S.role === 'supplier' ? '100 000 0011' : S.role === 'courier' ? '100 000 0021' : '100 000 0001'}"></div></label>
     <button class="btn" data-a="sendcode">${t('sendCode')}</button></div>`,
   otp: () => `${topbar(t('code'))}<div class="main"><p class="muted" style="margin:0"><span class="n" dir="ltr">+20 ${esc(S.phone || '')}</span></p><label class="field">${t('code')}<input id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" class="en" style="letter-spacing:.4em;text-align:center;font-size:22px"></label>
     <p class="sm muted" style="margin:0">${t('codeHint')}</p><p id="err" class="sm" style="margin:0;color:var(--bad)"></p><button class="btn" data-a="verify">${t('verify')}</button></div>`,
   home: () => {
     const last = S.orders[0];
-    return `<div class="hero"><header class="top"><img src="data:image/png;base64,${LOGO.mark}" alt="Denzora" style="width:40px;height:40px;border-radius:10px"><div style="flex:1"><div class="b" style="font-size:15px">${t('clinic')}</div><div class="sm muted">${t('addr')}</div></div><button class="ib" data-a="mode" aria-label="${esc(t('themeL'))}">${svg(isDark() ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' : '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>')}</button></header>
+    return `<div class="hero"><header class="top">${backBtn()}<img src="data:image/png;base64,${LOGO.mark}" alt="Denzora" style="width:40px;height:40px;border-radius:10px"><div style="flex:1"><div class="b" style="font-size:15px">${t('clinic')}</div><div class="sm muted">${t('addr')}</div></div><button class="ib" data-a="mode" aria-label="${esc(t('themeL'))}">${svg(isDark() ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' : '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>')}</button></header>
     <div class="hs"><button class="search" data-go="search" style="text-align:start;width:100%">${svg(UI.search)}<span class="muted">${t('searchPh')}</span></button></div></div>
     <div class="main" style="padding-top:16px">
     ${last ? `<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div class="b" style="font-size:14px">${t('reorder')}</div><div class="sm muted"><span class="n">${last.code}</span> · <span class="n">${last.items.length}</span> ${t('items')} · ${money(last.total)}</div></div><button class="btn ghost" style="width:auto;height:40px;font-size:13px" data-a="reorder">${svg(UI.redo)}${t('again')}</button></section>` : ''}
@@ -355,35 +410,56 @@ const V = {
     ${S.cart.some((c) => isOff(c.pid, c.vi)) ? `<div class="foot"><p class="sm" style="margin:0 0 8px;color:var(--warn)">${t('fixCart')}</p><button class="btn" disabled>${t('checkout')}</button></div>` : `<div class="foot"><button class="btn" data-go="checkout">${t('checkout')}</button></div>`}${nav('cart')}`;
   },
   checkout: () => {
-    const q = quote(S.cart, S.type);
+    const q = quote(S.cart, S.type), m = S.pay, f = PAYF;
+    const fld = (id, label, ph, extra = '') => `<label class="field">${label}<input id="${id}" class="en" dir="ltr" placeholder="${ph}" value="${esc(f[id] || '')}" autocomplete="off" ${extra}></label>`;
+    const form = m === 'card' ? `<div class="card" style="display:flex;flex-direction:column;gap:10px">${fld('pnum', t('cNum'), '0000 0000 0000 0000', 'inputmode="numeric" maxlength="19"')}<div class="sm muted" id="pbrand" style="margin-top:-4px">${brand(f.pnum)}</div>${fld('pname', t('cName'), 'NAME ON CARD', 'style="text-transform:uppercase"')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${fld('pexp', t('cExp'), 'MM/YY', 'inputmode="numeric" maxlength="5"')}${fld('pcvv', 'CVV', '•••', 'inputmode="numeric" maxlength="4" type="password"')}</div></div>`
+      : `<div class="card sm" style="display:flex;gap:10px;align-items:flex-start">${svg('<path d="M4 7h16v10H4z"/><path d="M8 12h8"/>')}<span>${m === 'wallet' ? t('trWalNote') : t('trIpaNote')}</span></div>`;
     return `${topbar(t('pay'))}<div class="main"><div class="card"><div class="sm muted">${t('deliverTo')}</div><div class="b">${t('clinic')}</div><div class="sm muted">${t('addr')}</div></div>
-    <div><div class="b" style="margin-bottom:8px">${t('method')}</div><div style="display:flex;flex-direction:column;gap:8px" role="radiogroup">${['card', 'instapay', 'wallet'].map((m) => `<button class="opt" role="radio" aria-checked="${S.pay === m}" data-pay="${m}">${t(m)}</button>`).join('')}</div></div>
+    <div><div class="b" style="margin-bottom:8px">${t('method')}</div><div style="display:flex;flex-direction:column;gap:8px" role="radiogroup">${['card', 'instapay', 'wallet'].map((x) => `<button class="opt" role="radio" aria-checked="${m === x}" data-pay="${x}">${t(x)}</button>`).join('')}</div></div>
+    ${form}<p id="perr" class="sm" style="margin:0;color:var(--bad)" role="alert"></p>
     <div class="card" style="display:flex;flex-direction:column;gap:6px"><div class="line"><span class="muted">${S.type === 'urgent' ? t('urgent') : t('bulk')} · <span class="n">${S.cart.length}</span> ${t('items')}</span><span>${money(q.subtotal)}</span></div><div class="line"><span class="muted">${t('fee')}</span><span>${q.fee ? money(q.fee) : t('free')}</span></div><div class="line"><span class="muted">${t('eta')}</span><span>${q.win}</span></div>
-    <div class="line b" style="font-size:16px;border-top:1px solid var(--line);padding-top:6px"><span>${t('total')}</span><span>${money(q.total)}</span></div></div><p class="sm muted" style="margin:0">${t('mockPay')}</p></div>
+    <div class="line b" style="font-size:16px;border-top:1px solid var(--line);padding-top:6px"><span>${t('total')}</span><span>${money(q.total)}</span></div></div><p class="sm muted" style="margin:0">${m === 'card' ? t('mockPay') : t('trDemo')}</p></div>
     <div class="foot"><button class="btn" data-a="pay" id="paybtn">${t('payBtn')} ${money(q.total)}</button></div>`;
+  },
+  pay3ds: () => {
+    const q = quote(S.cart, S.type), tr = S.pay !== 'card', num = S.pay === 'wallet' ? DZ_WAL : DZ_IPA;
+    const head = `<div class="card" style="display:flex;flex-direction:column;gap:6px"><div class="line sm"><span class="muted">${t('merchant')}</span><span class="b en">Denzora</span></div><div class="line sm"><span class="muted">${t('amount')}</span><span class="b">${money(q.total)}</span></div><div class="line sm"><span class="muted">${t('method')}</span><span class="b">${esc(PAYF.info || '')}</span></div></div>`;
+    if (!tr) return `${topbar(t('verifyPay'))}<div class="main">${head}<p class="muted" style="margin:0">${t('otp3ds')}</p><label class="field">${t('code')}<input id="p3" inputmode="numeric" maxlength="6" autocomplete="one-time-code" class="en" dir="ltr" style="letter-spacing:.4em;text-align:center;font-size:22px"></label>
+      <p class="sm muted" style="margin:0">${t('codeHint')}</p><p id="p3err" class="sm" style="margin:0;color:var(--bad)" role="alert"></p><button class="btn" data-a="p3ok" id="p3btn">${t('confirmPay')}</button><p class="sm muted" style="margin:0">${t('mockPay')}</p></div>`;
+    return `${topbar(S.pay === 'wallet' ? t('trWalT') : t('trIpaT'))}<div class="main">
+    <section class="card" style="display:flex;flex-direction:column;gap:12px;border:2px solid var(--ink)">
+      <div class="sm muted">${t('trSend')}</div><div class="b" style="font-size:26px">${money(q.total)}</div>
+      <div class="sm muted">${S.pay === 'wallet' ? t('trToWal') : t('trToIpa')}</div>
+      <div class="line" style="align-items:center"><span class="n b" dir="ltr" style="font-size:24px;letter-spacing:.04em">${num}</span><button class="btn ghost" style="width:auto;height:38px;font-size:13px;padding:0 14px" data-a="copynum">${t('copy')}</button></div>
+      <div class="sm">${t('trName')}: <span class="b en">Denzora</span></div>
+      <div class="kp" style="text-align:start"><div class="sm muted">${t('trRef')}</div><div class="n b" style="font-size:18px">${PAYF.ref}</div></div>
+    </section>
+    <div class="field"><span class="b">${t('trProof')}</span><label class="btn ghost" style="cursor:pointer">${svg('<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>')}${PAYF.proof ? t('trChange') : t('trUpload')}<input id="ptr" type="file" accept="image/*" style="display:none"></label><img id="pimg" alt="" style="display:${PAYF.proof ? 'block' : 'none'};max-height:200px;border-radius:12px;object-fit:contain;background:var(--cream)" ${PAYF.proof ? `src="${PAYF.proof}"` : ''}></div>
+    <p class="sm muted" style="margin:0">${t('trAfter')}</p><p class="sm muted" style="margin:0">${t('trDemo')}</p></div>
+    <div class="foot"><button class="btn" data-a="p3ok" id="p3btn" ${PAYF.proof ? '' : 'disabled'}>${t('trSent')}</button></div>`;
   },
   track: () => {
     const o = S.orders.find((x) => x.code === S.oc); if (!o) return V.orders();
-    const flow = ['awaiting', 'accepted', 'assigned', 'atpickup', 'picked', 'onway', 'arrived', 'delivered'], at = flow.indexOf(o.status);
-    const left = o.status === 'awaiting' ? Math.max(0, Math.ceil(o.until - Date.now() / 1000)) : 0;
-    const hasC = at >= 2 && o.status !== 'delivered';
+    const at = cidx(o), hasC = ['assigned', 'atpickup', 'picked', 'onway', 'arrived'].includes(o.status);
+    const steps = [[o.status === 'payreview' ? 'c_payrev' : 'paid', o.times.paid || o.times.sent], ['c_prep', o.times.awaiting], ['s_assigned', o.times.assigned], ['s_onway', o.times.picked || o.times.onway], ['s_arrived', o.times.arrived], ['s_delivered', o.times.delivered]];
     return `${topbar(`${t('order')} <span class="n">${o.code}</span>`)}<div class="main">
-    <div class="map">${mapSvg(o, 'clinic')}</div>
+    ${o.status === 'cancelled' ? `<div class="card" style="display:flex;flex-direction:column;gap:6px"><span class="pill wait" style="align-self:flex-start">${t('c_cancel')}</span><div class="sm">${t('c_cancelTxt')}</div><div class="line b"><span>${t('c_refund')}</span><span>${money(o.refund || o.total)}</span></div></div>` : ['picked', 'onway', 'arrived'].includes(o.status) ? `<div class="map">${mapSvg(o, 'clinic')}</div>` : ''}
+    ${o.status === 'payreview' ? `<div class="card" style="display:flex;gap:12px;align-items:center"><span class="pulse"></span><div><div class="b">${t('c_payrev')}</div><div class="sm muted">${t('c_payrevTxt')}</div></div></div>` : ''}
+    ${o.status !== 'cancelled' && sum(o.short) ? `<div class="card" style="display:flex;flex-direction:column;gap:6px;background:var(--warnbg);border:0"><div class="b" style="color:var(--warn)">${t('c_short')}</div>${o.items.map((c, i) => o.short[i] ? `<div class="sm en"><span class="n">${o.short[i]}×</span> ${esc(BY[c.pid].en + (BY[c.pid].vs[c.vi].label ? ' ' + BY[c.pid].vs[c.vi].label : ''))}</div>` : '').join('')}<div class="line sm b"><span>${t('c_refund')}</span><span>${money(o.refund)}</span></div></div>` : ''}
     ${o.issue ? `<div class="card"><span class="pill wait">${t('delay')}</span></div>` : ''}
-    ${o.status === 'accepted' ? `<div class="card line" style="align-items:center"><span class="pill wait">${t('assigning')}</span></div>` : ''}
+    ${['awaiting', 'accepted'].includes(o.status) ? `<div class="card line" style="align-items:center"><span class="pill wait">${o.status === 'awaiting' ? t('c_prep') : t('assigning')}</span></div>` : ''}
     ${hasC ? `<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="line" style="align-items:center"><div style="display:flex;gap:10px;align-items:center"><span style="width:42px;height:42px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-weight:700;color:#0E1E26">${esc(cname(o).slice(0, 1))}</span><div><div class="sm muted">${t('courier')} · ${t('moto')}</div><div class="b">${esc(cname(o))}</div></div></div><div style="text-align:end"><div class="sm muted">${t('eta')}</div><div class="b"><span class="n" id="eta">${etaMin(o)}</span> ${t('min')}</div></div></div>
-      <button class="btn ghost" style="height:42px;font-size:13px" data-a="callc">${t('callCourier')}</button></div>` : ''}
+      ${['assigned', 'atpickup'].includes(o.status) ? `<div class="sm muted">${t('c_collect')}</div>` : ''}<button class="btn ghost" style="height:42px;font-size:13px" data-a="callc">${t('callCourier')}</button></div>` : ''}
     ${['picked', 'onway', 'arrived'].includes(o.status) ? `<div class="card" style="background:#EDE5D3;color:#0E1E26;border:0;display:flex;justify-content:space-between;align-items:center"><div><div class="b" style="color:#0E1E26">${t('handOtp')}</div><div class="sm">${t('handOtpHint')}</div></div><span class="n b" style="font-size:28px;letter-spacing:.15em">${o.otp}</span></div>` : ''}
-    ${o.status === 'awaiting' ? `<div class="card" style="display:flex;justify-content:space-between;align-items:center"><span class="pill wait">${o.backup ? t('s_backup') : t('s_awaiting')}</span><span class="sm muted">${t('confirmIn')} <span class="n b">${String(Math.floor(left * 15 / 60)).padStart(2, '0')}:${String((left * 15) % 60).padStart(2, '0')}</span></span></div><button class="btn ghost" data-a="sup">${svg(UI.store)}${t('openSupplier')}</button>` : ''}
-    <ol class="steps card">${[['paid', -1], ...flow.slice(1).map((x, i) => [x, i + 1])].map(([x, i]) => `<li class="${i < at || x === 'paid' || o.status === 'delivered' ? 'done' : i === at ? 'now' : ''}"><span class="dot"></span><div><div class="b" style="font-size:14px">${x === 'paid' ? t('paid') : t('s_' + x)}${x === 'assigned' && o.courier ? ` · ${esc(cname(o))}` : ''}</div>${o.times[x] ? `<div class="sm muted n">${o.times[x]}</div>` : ''}</div></li>`).join('')}</ol>
+    ${o.status === 'cancelled' ? '' : `<ol class="steps card">${steps.map(([k, tm], i) => `<li class="${i < at || o.status === 'delivered' ? 'done' : i === at ? 'now' : ''}"><span class="dot"></span><div><div class="b" style="font-size:14px">${t(k)}${k === 's_assigned' && o.courier ? ` · ${esc(cname(o))}` : ''}</div>${tm && (i < at || (i === at && o.status !== 'payreview') || (i === 0)) ? `<div class="sm muted n">${tm}</div>` : ''}</div></li>`).join('')}</ol>`}
     ${o.status === 'delivered' ? invoice(o) : ''}<p class="note">${t('fast')}</p></div>`;
   },
-  orders: () => `${topbar(t('nOrders'), false)}<div class="main">${S.orders.length ? S.orders.map((o) => `<button class="card" data-oc="${o.code}" style="text-align:start;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="b n">${o.code}</div><div class="sm muted"><span class="n">${o.items.length}</span> ${t('items')} · ${money(o.total)}</div></div><span class="pill ${o.status === 'delivered' ? 'ok' : 'wait'}">${t('s_' + o.status)}</span></button>`).join('') : `<div class="card muted" style="text-align:center;padding:40px 18px">${t('ordersEmpty')}</div>`}</div>${nav('orders')}`,
+  orders: () => `${topbar(t('nOrders'), false)}<div class="main">${S.orders.length ? S.orders.map((o) => `<button class="card" data-oc="${o.code}" style="text-align:start;display:flex;justify-content:space-between;align-items:center;gap:10px"><div><div class="b n">${o.code}</div><div class="sm muted"><span class="n">${o.items.length}</span> ${t('items')} · ${money(o.total)}</div></div><span class="pill ${o.status === 'delivered' ? 'ok' : 'wait'}">${clabel(o)}</span></button>`).join('') : `<div class="card muted" style="text-align:center;padding:40px 18px">${t('ordersEmpty')}</div>`}</div>${nav('orders')}`,
   account: () => `${topbar(t('nAcc'), false)}<div class="main"><div class="card" style="display:flex;gap:12px;align-items:center"><span style="width:48px;height:48px;border-radius:14px;background:var(--sand);display:grid;place-items:center;font-weight:700">${S.lang === 'ar' ? 'س' : 'S'}</span><div><div class="b">${t('clinic')}</div><div class="sm muted">${t('doctor')}</div></div></div>
     <div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="b">${t('team')}</div><div class="line" style="align-items:center"><div><div>${t('nurse')}</div><div class="sm muted">${t('canOrder')}</div></div><button class="sw" role="switch" aria-checked="${S.nurse}" data-a="nurse" aria-label="${esc(t('canOrder'))}"></button></div></div>
     <div class="card line" style="align-items:center"><span>${t('lang')}</span><div class="chips"><button class="chip" aria-pressed="${S.lang === 'ar'}" data-lang="ar">العربية</button><button class="chip en" aria-pressed="${S.lang === 'en'}" data-lang="en">English</button></div></div>
     <div class="card line" style="align-items:center;flex-wrap:wrap"><span>${t('themeL')}</span><div class="chips">${['light', 'dark', 'auto'].map((m) => `<button class="chip" aria-pressed="${S.theme === m}" data-theme="${m}">${t('th_' + m)}</button>`).join('')}</div></div>
-    <button class="btn ghost" data-role-switch="supplier">${svg(UI.store)}${t('toSupplier')}</button><button class="link" style="color:var(--bad)" data-a="logout">${t('logout')}</button><p class="note">${t('demoData')}</p></div>${nav('account')}`,
+    ${S.supAccess ? `<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="line" style="align-items:center"><span class="b">${t('supMode')}</span><span class="pill ok">${t('supOn')}</span></div><div class="sm muted">${t('supModeTxt')}</div><button class="btn ghost" data-role-switch="${S.supAccess === 'b' ? 'supplier2' : 'supplier'}">${svg(UI.store)}${t('toSupplier')}</button></div>` : ''}<button class="link" style="color:var(--bad)" data-a="logout">${t('logout')}</button><p class="note">${t('demoData')}</p></div>${nav('account')}`,
   chome: () => {
     const off = myOffer(), job = myJob(), ts = tripsOf(0);
     let mid;
@@ -391,7 +467,7 @@ const V = {
     else if (job) mid = `<button class="card" data-a="cont" style="text-align:start;display:flex;flex-direction:column;gap:8px;border:2px solid var(--ink)"><div class="line" style="align-items:center"><span class="b">${t('activeTrip')}</span><span class="pill ${job.issue ? 'wait' : 'ok'}">${t('s_' + job.status)}</span></div><div class="sm muted">${t('orderCode')} <span class="n b">${job.code}</span> · ${t('yourFee')} ${money(cfee(job))}</div><span class="btn" style="height:44px">${t('continueT')}</span></button>`;
     else if (off) { const left = Math.max(0, Math.ceil((off.offerUntil || Date.now() / 1000 + 30) - Date.now() / 1000)), p = pk(off);
       mid = `<section class="card offer" style="display:flex;flex-direction:column;gap:12px;border:2px solid var(--ink)"><div class="line" style="align-items:center"><span class="b" style="font-size:17px">${t('newJob')}</span><span class="pill ${off.type === 'urgent' ? 'wait' : 'ok'}">${svg(off.type === 'urgent' ? UI.bolt : UI.box).replace('class="ico"', 'class="ico" style="width:14px;height:14px"')} ${off.type === 'urgent' ? t('urgent') : t('bulk')}</span></div>
-      <div style="display:flex;gap:12px;align-items:center"><div class="ring" style="--p:${(left / 30) * 100}"><span class="n b">${left}</span></div><div style="flex:1"><div class="sm muted">${t('pickupPt')}${off.split ? ` · ${t('twoStops')}` : ''}</div><div class="b">${esc(PICK[off.split ? 'p' : off.backup ? 'b' : 'p'][S.lang])}${off.split ? ` + ${esc(PICK.b[S.lang])}` : ''}</div><div class="sm muted" style="margin-top:4px">${t('dropArea')}: ${t('insideArea')} ${t('zoneMaadi')}</div></div></div>
+      <div style="display:flex;gap:12px;align-items:center"><div class="ring" style="--p:${(left / 30) * 100}"><span class="n b">${left}</span></div><div style="flex:1"><div class="sm muted">${t('pickupPt')}${isSplit(off) ? ` · ${t('twoStops')}` : ''}</div><div class="b">${stopsOf(off).map((k) => esc(PICK[k][S.lang])).join(' + ')}</div><div class="sm muted" style="margin-top:4px">${t('dropArea')}: ${t('insideArea')} ${t('zoneMaadi')}</div></div></div>
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center"><div class="kp"><div class="sm muted">${t('toPickup')}</div><div class="b"><span class="n">${firstKm(off)}</span> ${t('km')}</div></div><div class="kp"><div class="sm muted">${t('totalDist')}</div><div class="b"><span class="n">${totalKm(off)}</span> ${t('km')}</div></div><div class="kp" style="background:var(--sand);color:var(--ink)"><div class="sm">${t('yourFee')}</div><div class="b">${money(cfee(off))}</div></div></div>
       <div class="seg"><button class="btn" data-a="cacc">${t('acceptJob')}</button><button class="btn ghost" data-a="cdec">${t('declineJob')}</button></div></section>`; }
     else mid = `<div class="card" style="display:flex;gap:12px;align-items:center;padding:18px"><span class="pulse"></span><span class="sm muted">${t('waiting')}</span></div>`;
@@ -403,10 +479,10 @@ const V = {
     <div class="card" style="display:flex;flex-direction:column;gap:6px"><div class="sm muted">${t('pickupPt')}${o.stops.length > 1 ? ` <span class="n">${(o.si || 0) + 1}</span> ${t('ofN')} <span class="n">${o.stops.length}</span>` : ''}</div><div class="b">${esc(p[S.lang])}</div><div class="line sm"><span class="muted">${t('eta')}</span><span class="b"><span class="n" id="eta">${Math.max(1, etaMin(o) - 25)}</span> ${t('min')} · <span class="n">${(o.si || 0) === 1 ? 1.8 : p.km}</span> ${t('km')}</span></div><div class="line sm"><span class="muted">${t('orderCode')}</span><span class="b n">${o.code}</span></div></div>
     <button class="btn ghost" data-a="csim">${svg('<path d="M5 3l14 9-14 9z"/>')}${o.moving ? t('pause') : t('simulate')}</button></div>
     <div class="foot"><button class="btn" data-a="cshow">${t('showCode')}</button></div>`; },
-  cpick: () => { const o = S.orders.find((x) => x.code === S.oc), ck = o.code + ':' + (o.si || 0), ch = S.chk[ck] || {}, ok = ch.s && ch.i && stopReady(o) && !o.issue;
+  cpick: () => { const o = S.orders.find((x) => x.code === S.oc), ck = o.code + ':' + (o.si || 0), ch = S.chk[ck] || {}, ok = ch.s && stopReady(o) && !o.issue;
     return `${topbar(t('pickupTitle'))}<div class="main"><div class="card" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px"><div class="sm muted">${t('showSupplier')}</div><div class="n b" style="font-size:38px;letter-spacing:.06em">${o.code}</div><div id="qr" style="width:150px;height:150px;background:#fff;border-radius:12px;padding:8px"></div><div class="sm muted">${o.stops.length > 1 ? `${t('stopN')} <span class="n">${(o.si || 0) + 1}</span> ${t('ofN')} <span class="n">${o.stops.length}</span> · ` : ''}${esc(pk(o)[S.lang])}</div></div>
     ${o.issue ? `<div class="card" style="background:var(--warnbg);color:var(--warn);border:0"><b>${t(o.issue)}</b><br><span class="sm">${t('paused')}</span></div><button class="btn ghost" data-a="cresolve">${t('resolved')}</button>` : `<span class="pill ${stopReady(o) ? 'ok' : 'wait'}" style="align-self:flex-start">${stopReady(o) ? '✓ ' + t('supReady') : t('supNotReady')}</span>`}
-    ${['s', 'i'].map((k) => `<button class="opt" role="checkbox" aria-checked="${!!ch[k]}" data-chk="${k}" style="flex-direction:row;align-items:center;gap:10px" ${o.issue ? 'disabled' : ''}><span class="box" style="background:${ch[k] ? 'var(--ink)' : 'transparent'}">${ch[k] ? '✓' : ''}</span><span>${t(k === 's' ? 'chkSealed' : 'chkInvoice')}</span></button>`).join('')}
+    ${['s'].map((k) => `<button class="opt" role="checkbox" aria-checked="${!!ch[k]}" data-chk="${k}" style="flex-direction:row;align-items:center;gap:10px" ${o.issue ? 'disabled' : ''}><span class="box" style="background:${ch[k] ? 'var(--ink)' : 'transparent'}">${ch[k] ? '✓' : ''}</span><span>${t(k === 's' ? 'chkSealed' : 'chkInvoice')}</span></button>`).join('')}
     ${o.issue ? '' : `<button class="link" style="color:var(--bad);align-self:flex-start" data-go="cissue">${t('report')}</button>`}</div>
     <div class="foot"><button class="btn" data-a="cpicked" ${ok ? '' : 'disabled'}>${t('confirmPick')}</button></div>`; },
   cissue: () => `${topbar(t('reportTitle'))}<div class="main"><div style="display:flex;flex-direction:column;gap:8px" role="radiogroup">${['pIncomplete', 'pDamaged', 'pNotReady'].map((k) => `<button class="opt" role="radio" aria-checked="${S.prob === k}" data-prob="${k}">${t(k)}</button>`).join('')}</div><p class="sm muted" style="margin:0">${t('paused')}</p></div>
@@ -422,7 +498,7 @@ const V = {
     <p class="sm muted" style="margin:0">${t('otpDemo')}: <span class="n b">${o.otp}</span></p><p id="cerr" class="sm" style="margin:0;color:var(--bad)"></p>
     <div class="field"><span>${t('photo')}</span><label class="btn ghost" style="cursor:pointer">${svg('<path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>')}${t('addPhoto')}<input id="cphoto" type="file" accept="image/*" capture="environment" style="display:none"></label><img id="cimg" alt="" style="display:${S.photo ? 'block' : 'none'};max-height:160px;border-radius:12px;object-fit:cover" ${S.photo ? `src="${S.photo}"` : ''}></div></div>
     <div class="foot"><button class="btn" data-a="cdone">${t('markDone')}</button></div>`; },
-  cdone: () => `${topbar('', false)}<div class="main" style="align-items:center;text-align:center;justify-content:center"><span style="width:88px;height:88px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center">${svg('<path d="m5 12 5 5 9-10"/>').replace('class="ico"', 'class="ico" style="width:44px;height:44px;stroke-width:2.4"')}</span><h2 style="margin:0">${t('doneTitle')}</h2><div style="font-size:28px;font-weight:700">+${money(S.lastFee || 0)}</div><p class="muted" style="margin:0">${t('doneFee')}</p><button class="btn" data-go="chome" style="max-width:260px">${t('backHome')}</button></div>${cnav('')}`,
+  cdone: () => `${topbar('', false)}<div class="main" style="align-items:center;text-align:center;justify-content:center"><span class="pop" style="width:88px;height:88px;border-radius:50%;background:var(--okbg);color:var(--ok);display:grid;place-items:center">${svg('<path d="m5 12 5 5 9-10"/>').replace('class="ico"', 'class="ico" style="width:44px;height:44px;stroke-width:2.4"')}</span><h2 style="margin:0">${t('doneTitle')}</h2><div style="font-size:28px;font-weight:700">+${money(S.lastFee || 0)}</div><p class="muted" style="margin:0">${t('doneFee')}</p><button class="btn" data-go="chome" style="max-width:260px">${t('backHome')}</button></div>${cnav('')}`,
   ctrips: () => { const today = tripsOf(0), week = [0, 1, 2, 3, 4, 5, 6].flatMap((d) => tripsOf(d)), sum = (a) => a.reduce((x, y) => x + y.fee, 0);
     const days = [0, 1, 2, 3, 4, 5, 6].map((d) => [d, tripsOf(d)]).filter(([, l]) => l.length);
     return `${chero()}<div class="main" style="padding-top:16px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="card"><div class="sm muted">${t('todayL')}</div><div class="b" style="font-size:20px">${money(sum(today))}</div><div class="sm muted"><span class="n">${today.length}</span> ${t('tripsN')}</div></div><div class="card" style="background:var(--sand);color:var(--ink)"><div class="sm">${t('weekL')}</div><div class="b" style="font-size:20px">${money(sum(week))}</div><div class="sm"><span class="n">${week.length}</span> ${t('tripsN')}</div></div></div>
@@ -435,26 +511,28 @@ const V = {
     <div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="b">${t('support')}</div><button class="btn ghost" data-a="csupport">${t('supportBtn')}</button></div>
     <button class="link" style="color:var(--bad)" data-a="logout">${t('logout')}</button><p class="note">${t('demoData')}</p></div>${cnav('cprofile')}`,
   sorders: () => {
-    const mine = S.orders.filter((o) => !o.backup || o.declinedByMe);
-    const neu = mine.filter((o) => o.status === 'awaiting' && !o.backup), act = mine.filter((o) => ['accepted', 'assigned', 'atpickup'].includes(o.status) && !o.backup && !handedP(o)), past = mine.filter((o) => handedP(o) && !o.backup || o.declinedByMe);
-    const items = (o) => `<ul style="margin:0;padding-inline-start:18px;font-size:13px">${o.items.map((c) => `<li><span class="n">${c.qty}×</span> <span class="en">${esc(BY[c.pid].en + (BY[c.pid].vs[c.vi].label ? ' ' + BY[c.pid].vs[c.vi].label : ''))}</span></li>`).join('')}</ul>`;
-    const head = (o, pill) => `<div class="line" style="align-items:center"><span class="b n" style="font-size:18px">${o.code}</span>${pill}</div><div class="sm muted">${o.type === 'urgent' ? t('urgent') : t('bulk')} · ${t('orderVal')} ${money(r2(mySub(o) * 0.9))}${o.split ? ` · ${t('yourPart')}` : ''}</div>`;
+    const me = meS(), mine = S.orders.filter((o) => o.status !== 'cancelled' || sum(gv(o, me)));
+    const neu = mine.filter((o) => o.status === 'awaiting' && o.stage === me && !(o.declined || {})[me]);
+    const act = mine.filter((o) => sum(gv(o, me)) > 0 && !handedP(o, me));
+    const past = mine.filter((o) => (sum(gv(o, me)) > 0 && handedP(o, me)) || (o.declined || {})[me]);
+    const nm = (c) => esc(BY[c.pid].en + (BY[c.pid].vs[c.vi].label ? ' ' + BY[c.pid].vs[c.vi].label : ''));
+    const head = (o, pill) => `<div class="line" style="align-items:center"><span class="b n" style="font-size:18px">${o.code}</span>${pill}</div><div class="sm muted">${o.type === 'urgent' ? t('urgent') : t('bulk')} · ${t('orderVal')} ${money(r2(valOf(o, me) * 0.9))}${sum(gv(o, me)) && sum(gv(o, me)) < sum(o.items.map((c) => c.qty)) ? ` · ${t('yourPart')}` : ''}</div>`;
     const clock = (o) => { const left = Math.max(0, Math.ceil(o.until - Date.now() / 1000)) * 15; return `<span class="pill wait">${t('left')} <span class="n">${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}</span></span>`; };
     return `${shero()}<div class="main" style="padding-top:16px">
     <h2 style="margin:0;font-size:16px">${t('sNew')} ${neu.length ? `(<span class="n">${neu.length}</span>)` : ''}</h2>
-    ${neu.length ? neu.map((o) => { const na = o.na || [], have = o.items.length - na.length;
-      return `<div class="card" style="display:flex;flex-direction:column;gap:10px;border:2px solid var(--ink)">${head(o, clock(o))}<div class="sm b">${t('haveIt')}</div>
-      ${o.items.map((c, i) => `<button class="opt" role="checkbox" aria-checked="${!na.includes(i)}" data-av="${o.code}" data-i="${i}" style="flex-direction:row;align-items:center;gap:10px"><span class="box" style="background:${na.includes(i) ? 'transparent' : 'var(--ink)'}">${na.includes(i) ? '' : '✓'}</span><span class="n">${c.qty}×</span><span class="en sm" style="flex:1;${na.includes(i) ? 'text-decoration:line-through;opacity:.6' : ''}">${esc(BY[c.pid].en + (BY[c.pid].vs[c.vi].label ? ' ' + BY[c.pid].vs[c.vi].label : ''))}</span></button>`).join('')}
-      ${na.length && have ? `<p class="sm" style="margin:0;color:var(--warn)">${t('partNote')}</p>` : ''}
-      <div class="seg"><button class="btn" data-acc="${o.code}" ${have ? '' : 'disabled'}>${na.length ? `${t('acceptPart')} <span class="n">${have}/${o.items.length}</span>` : t('accept')}</button><button class="btn ghost" data-dec="${o.code}">${t('decline')}</button></div><p class="sm muted" style="margin:0">${t('supNote')}</p></div>`; }).join('') : `<div class="card muted sm" style="text-align:center;padding:22px">${S.recv ? t('sNoneNew') : t('recvOff')}</div>`}
+    ${neu.length ? neu.map((o) => { const rem = remFor(o, me), dr = draftOf(o, me), have = sum(dr), want = sum(rem);
+      return `<div class="card" style="display:flex;flex-direction:column;gap:10px;border:2px solid var(--ink)">${head(o, clock(o))}${me === 'b' ? `<div class="sm" style="color:var(--warn)">${t('fromNext')}</div>` : ''}<div class="sm b">${t('setQty')}</div>
+      ${o.items.map((c, i) => rem[i] ? `<div class="opt" style="flex-direction:row;align-items:center;gap:10px;cursor:default"><span class="en sm" style="flex:1;line-height:1.35;${dr[i] ? '' : 'text-decoration:line-through;opacity:.6'}">${nm(c)}<br><span class="muted" style="text-decoration:none">${t('needed')} <span class="n b">${rem[i]}</span></span></span><div class="qty"><button data-dq="${o.code}" data-i="${i}" data-d="-1" aria-label="-" ${dr[i] ? '' : 'disabled'}>−</button><span class="n">${dr[i]}</span><button data-dq="${o.code}" data-i="${i}" data-d="1" aria-label="+" ${dr[i] < rem[i] ? '' : 'disabled'}>+</button></div></div>` : '').join('')}
+      ${have && have < want ? `<p class="sm" style="margin:0;color:var(--warn)">${me === 'p' ? t('partNote') : t('partNoteB')}</p>` : ''}
+      <div class="seg"><button class="btn" data-acc="${o.code}" ${have ? '' : 'disabled'}>${have < want ? `${t('acceptPart')} <span class="n">${have}/${want}</span>` : t('accept')}</button><button class="btn ghost" data-dec="${o.code}">${t('decline')}</button></div><p class="sm muted" style="margin:0">${t('supNote')}</p></div>`; }).join('') : `<div class="card muted sm" style="text-align:center;padding:22px">${S.recvs[me] ? t('sNoneNew') : t('recvOff')}</div>`}
     ${act.length ? `<h2 style="margin:6px 0 0;font-size:16px">${t('sActive')}</h2>` + act.map((o) => {
-      if (o.ready) return `<div class="card" style="display:flex;flex-direction:column;gap:8px">${head(o, `<span class="pill ${o.atStop && stopKey(o) === 'p' ? 'ok' : 'wait'}">${o.atStop && stopKey(o) === 'p' ? t('courierHere') : o.courier ? t('courierComing') : t('waitPick')}</span>`)}${o.courier ? `<div class="sm muted">${t('courier')}: ${esc(cname(o))}</div>` : ''}
-        ${o.issue ? `<div class="card" style="background:var(--warnbg);color:var(--warn);border:0;padding:10px"><b>${t('issueBy')}:</b> ${t(o.issue)}</div><button class="btn" data-fix="${o.code}">${t('fixed')}</button>` : ''}</div>`;
-      const pk = o.packed || [], all = mineIdx(o).every((i) => pk[i]);
+      if ((o.rdy || {})[me]) { const here = o.atStop && stopKey(o) === me; return `<div class="card" style="display:flex;flex-direction:column;gap:8px">${head(o, `<span class="pill ${here ? 'ok' : 'wait'}">${here ? t('courierHere') : o.courier ? t('courierComing') : t('waitPick')}</span>`)}${o.courier ? `<div class="sm muted">${t('courier')}: ${esc(cname(o))}</div>` : ''}
+        ${o.issue && stopKey(o) === me ? `<div class="card" style="background:var(--warnbg);color:var(--warn);border:0;padding:10px"><b>${t('issueBy')}:</b> ${t(o.issue)}</div><button class="btn" data-fix="${o.code}">${t('fixed')}</button>` : ''}</div>`; }
+      const pk = (o.packed || {})[me] || [], idx = mineIdx(o, me), all = idx.every((i) => pk[i]);
       return `<div class="card" style="display:flex;flex-direction:column;gap:10px">${head(o, `<span class="pill ok">${t('s_accepted')}</span>`)}<div class="sm b">${t('pickList')}</div>
-      ${mineIdx(o).map((i) => [o.items[i], i]).map(([c, i]) => `<button class="opt" role="checkbox" aria-checked="${!!pk[i]}" data-pk="${o.code}" data-i="${i}" style="flex-direction:row;align-items:center;gap:10px"><span style="width:22px;height:22px;flex:none;border-radius:6px;border:2px solid var(--ink);display:grid;place-items:center;background:${pk[i] ? 'var(--ink)' : 'transparent'};color:var(--app)">${pk[i] ? '✓' : ''}</span><span class="n">${c.qty}×</span><span class="en sm" style="flex:1">${esc(BY[c.pid].en + (BY[c.pid].vs[c.vi].label ? ' ' + BY[c.pid].vs[c.vi].label : ''))}</span></button>`).join('')}
+      ${idx.map((i) => `<button class="opt" role="checkbox" aria-checked="${!!pk[i]}" data-pk="${o.code}" data-i="${i}" style="flex-direction:row;align-items:center;gap:10px"><span style="width:22px;height:22px;flex:none;border-radius:6px;border:2px solid var(--ink);display:grid;place-items:center;background:${pk[i] ? 'var(--ink)' : 'transparent'};color:var(--app)">${pk[i] ? '✓' : ''}</span><span class="n">${gv(o, me)[i]}×</span><span class="en sm" style="flex:1">${nm(o.items[i])}</span></button>`).join('')}
       <button class="btn" data-rdy="${o.code}" ${all ? '' : 'disabled'}>${t('markReady')}</button><p class="sm muted" style="margin:0">${t('supNote')}</p></div>`; }).join('') : ''}
-    ${past.length ? `<h2 style="margin:6px 0 0;font-size:16px">${t('sPast')}</h2>` + past.map((o) => `<div class="card" style="display:flex;flex-direction:column;gap:6px">${head(o, `<span class="pill ${o.declinedByMe ? 'wait' : 'ok'}">${o.declinedByMe ? t('decline') : t('handed')}</span>`)}${o.declinedByMe ? `<div class="sm muted">${t('youDeclined')}</div>` : ''}</div>`).join('') : ''}
+    ${past.length ? `<h2 style="margin:6px 0 0;font-size:16px">${t('sPast')}</h2>` + past.map((o) => { const dec = (o.declined || {})[me] && !sum(gv(o, me)); return `<div class="card" style="display:flex;flex-direction:column;gap:6px">${head(o, `<span class="pill ${dec ? 'wait' : 'ok'}">${dec ? t('decline') : t('handed')}</span>`)}${dec ? `<div class="sm muted">${t('youDeclined')}</div>` : ''}</div>`; }).join('') : ''}
     <p class="note">${t('fast')}</p></div>${snav('sorders')}`;
   },
   sstock: () => `${shero(true)}<div class="main" style="padding-top:16px"><p class="sm muted" style="margin:0">${t('stockHint')}</p>
@@ -462,7 +540,7 @@ const V = {
   scat: () => { const c = CAT[S.scat]; return `<div class="hero">${topbar(esc(c[S.lang]))}<div class="hs"><label class="search">${svg(UI.search)}<input id="scq" type="search" placeholder="${esc(t('catSearch') + ' ' + c[S.lang])}" value="${esc(S.scq || '')}" autocomplete="off"></label></div></div>
     <div class="main" style="padding-top:16px"><div class="chips" role="group"><button class="chip" data-ssub="" aria-pressed="${!S.ssub}">${t('all')}</button>${c.subs.map(([x]) => `<button class="chip" data-ssub="${x}" aria-pressed="${S.ssub === x}">${esc(SUB[x][S.lang])}</button>`).join('')}</div><div id="sres" style="display:flex;flex-direction:column;gap:8px"></div></div>${snav('sstock')}`; },
   searn: () => {
-    const done = S.orders.filter((o) => !o.backup && ['accepted', 'assigned', 'atpickup', 'picked', 'onway', 'arrived', 'delivered'].includes(o.status));
+    const done = S.orders.filter((o) => sum(gv(o, meS())) > 0);
     const pay = (o) => r2(mySub(o) * 0.9);
     const total = r2(done.reduce((a, o) => a + pay(o), 0)), pcs = done.reduce((a, o) => a + myItems(o).reduce((x, c) => x + c.qty, 0), 0);
     const byProd = {}, byCat = {};
@@ -474,8 +552,8 @@ const V = {
     <section class="card" style="display:flex;flex-direction:column;gap:8px"><div class="b">${t('topSold')}</div>${top.map(({ p, v, q }) => `<div style="display:flex;align-items:center;gap:10px"><span style="width:40px;height:40px;flex:none;border-radius:10px;background:var(--cream);display:grid;place-items:center;padding:3px">${art(p, v)}</span><span class="sm en" style="flex:1;line-height:1.35">${esc(p.en + (v.label ? ' ' + v.label : ''))}<br><span class="muted">${esc(sub2(p, v))}</span></span><span class="b n">${q}×</span></div>`).join('')}</section>
     <section style="display:flex;flex-direction:column;gap:8px"><div class="b">${t('sPast')}</div>${done.map((o) => `<div class="card line sm" style="align-items:center"><span><span class="b n">${o.code}</span><br><span class="muted">${o.times.accepted || ''} · <span class="n">${myItems(o).reduce((x, c) => x + c.qty, 0)}</span> ${t('pcs')}</span></span><span class="b">${money(pay(o))}</span></div>`).join('')}</section>` : `<div class="card muted sm" style="text-align:center;padding:22px">${t('earnNone')}</div>`}</div>${snav('searn')}`;
   },
-  saccount: () => `${shero()}<div class="main" style="padding-top:16px"><div class="card"><div class="b en">${t('supTitle')}</div><div class="sm muted">${t('area')}</div></div>
-    <div class="card line" style="align-items:center"><span>${t('recv')}</span><button class="sw" role="switch" aria-checked="${S.recv}" data-a="recv" aria-label="${esc(t('recv'))}"></button></div>
+  saccount: () => `${shero()}<div class="main" style="padding-top:16px"><div class="card"><div class="b en">${SUPN[meS()].name}</div><div class="sm muted">${esc(SUPN[meS()][S.lang])} · ${t('areaSup')}</div></div>
+    <div class="card line" style="align-items:center"><span>${t('recv')}</span><button class="sw" role="switch" aria-checked="${S.recvs[meS()]}" data-a="recv" aria-label="${esc(t('recv'))}"></button></div>
     <div class="card line" style="align-items:center"><span>${t('lang')}</span><div class="chips"><button class="chip" aria-pressed="${S.lang === 'ar'}" data-lang="ar">العربية</button><button class="chip en" aria-pressed="${S.lang === 'en'}" data-lang="en">English</button></div></div>
     <div class="card line" style="align-items:center;flex-wrap:wrap"><span>${t('themeL')}</span><div class="chips">${['light', 'dark', 'auto'].map((m) => `<button class="chip" aria-pressed="${S.theme === m}" data-theme="${m}">${t('th_' + m)}</button>`).join('')}</div></div>
     <button class="btn ghost" data-role-switch="clinic">${svg(UI.home)}${t('toClinic')}</button><button class="link" style="color:var(--bad)" data-a="logout">${t('logout')}</button></div>${snav('saccount')}`,
@@ -483,11 +561,11 @@ const V = {
 
 function shero(search) {
   const modeIcon = isDark() ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' : '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
-  return `<div class="hero"><header class="top"><span class="ib" style="border-radius:12px">${svg(UI.store)}</span><div style="flex:1"><div class="b en" style="font-size:15px">${t('supTitle')}</div><div class="sm muted">${t('area')} · ${S.recv ? '●' : '○'} ${t('recv')}</div></div><button class="ib" data-a="mode" aria-label="${esc(t('themeL'))}">${svg(modeIcon)}</button></header>
+  return `<div class="hero"><header class="top">${backBtn()}<span class="ib" style="border-radius:12px">${svg(UI.store)}</span><div style="flex:1"><div class="b en" style="font-size:15px">${SUPN[meS()].name}</div><div class="sm muted">${esc(SUPN[meS()][S.lang])} · ${t('areaSup')} · ${S.recvs[meS()] ? '●' : '○'} ${t('recv')}</div></div><button class="ib" data-a="mode" aria-label="${esc(t('themeL'))}">${svg(modeIcon)}</button></header>
   ${search ? `<div class="hs"><label class="search">${svg(UI.search)}<input id="sq" type="search" placeholder="${esc(t('searchPh'))}" value="${esc(S.sq)}" autocomplete="off"></label></div>` : ''}</div>`;
 }
 const snav = (cur) => `<nav class="nav" style="grid-template-columns:repeat(4,1fr)" aria-label="supplier">${[['sorders', UI.list, t('sOrders')], ['sstock', UI.box, t('sStock')], ['searn', '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/>', t('sEarn')], ['saccount', UI.user, t('nAcc')]]
-  .map(([r, ic, l]) => `<button data-go="${r}" ${cur === r ? 'aria-current="page"' : ''}>${svg(ic)}${l}${r === 'sorders' && S.orders.some((o) => o.status === 'awaiting' && !o.backup) ? `<span class="badge">!</span>` : ''}</button>`).join('')}</nav>`;
+  .map(([r, ic, l]) => `<button data-go="${r}" ${cur === r ? 'aria-current="page"' : ''}>${svg(ic)}${l}${r === 'sorders' && S.orders.some((o) => o.status === 'awaiting' && o.stage === meS() && !(o.declined || {})[meS()]) ? `<span class="badge">!</span>` : ''}</button>`).join('')}</nav>`;
 const offIn = (pred) => Object.keys(S.off).filter((k) => pred(BY[k.split(':')[0]])).length;
 const srow = ([p, v, i]) => `<div class="card" style="display:flex;align-items:center;gap:10px;padding:10px"><span style="width:44px;height:44px;flex:none;border-radius:10px;background:var(--cream);display:grid;place-items:center;padding:3px">${art(p, v)}</span><div style="flex:1"><div class="sm b en" style="line-height:1.35">${esc(p.en + (v.label ? ' ' + v.label : ''))}</div><div class="sm muted">${esc(sub2(p, v))} · ${money(v.price)}</div></div><button class="sw" role="switch" aria-checked="${!isOff(p.id, i)}" data-off="${esc(p.id)}" data-i="${i}" aria-label="${esc(p.en)}"></button></div>`;
 function renderStock() {
@@ -503,7 +581,7 @@ function renderStock() {
 }
 function chero() {
   const modeIcon = isDark() ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' : '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>';
-  return `<div class="hero"><header class="top"><span class="ib" style="border-radius:50%;font-weight:700">${S.lang === 'ar' ? 'م' : 'M'}</span><div style="flex:1"><div class="b" style="font-size:15px">${S.lang === 'ar' ? 'محمود علي' : 'Mahmoud Ali'}</div><div class="sm muted">${t('zone')}: ${t('zoneMaadi')} · ${t('moto')}</div></div><button class="ib" data-a="mode" aria-label="${esc(t('themeL'))}">${svg(modeIcon)}</button></header>
+  return `<div class="hero"><header class="top">${backBtn()}<span class="ib" style="border-radius:50%;font-weight:700">${S.lang === 'ar' ? 'م' : 'M'}</span><div style="flex:1"><div class="b" style="font-size:15px">${S.lang === 'ar' ? 'محمود علي' : 'Mahmoud Ali'}</div><div class="sm muted">${t('zone')}: ${t('zoneMaadi')} · ${t('moto')}</div></div><button class="ib" data-a="mode" aria-label="${esc(t('themeL'))}">${svg(modeIcon)}</button></header>
   <div class="hs"><button class="onl" role="switch" aria-checked="${S.cOnline}" data-a="conl"><span class="sw" aria-hidden="true" style="pointer-events:none" aria-checked="${S.cOnline}"></span><span class="b">${S.cOnline ? t('online') : t('offline')}</span></button></div></div>`;
 }
 const cnav = (cur) => `<nav class="nav" style="grid-template-columns:repeat(3,1fr)" aria-label="courier">${[['chome', UI.home, t('nHome')], ['ctrips', UI.list, t('trips')], ['cprofile', UI.user, t('profile')]]
@@ -524,7 +602,7 @@ function drawQR() {
 }
 const LEG1 = 'M44 168 C 80 170 120 132 168 112', LEG12 = 'M168 112 C 190 130 210 150 238 150', LEG2 = 'M168 112 C 214 98 262 70 330 52', LEG2B = 'M238 150 C 280 140 304 92 330 52';
 function mapSvg(o, view) {
-  const st = o.status, before = ['assigned', 'atpickup'].includes(st), after = ['picked', 'onway', 'arrived', 'delivered'].includes(st), hasC = before || after;
+  const st = o.status, before = ['assigned', 'atpickup'].includes(st), after = ['picked', 'onway', 'arrived', 'delivered'].includes(st), hasC = view === 'clinic' ? after && st !== 'delivered' : before || after;
   const showPick = view === 'cgo' || view === 'cpick', showClinic = view !== 'cgo' && view !== 'cpick';
   const pin = (x, y, fill, glyph) => `<g transform="translate(${x} ${y})"><circle r="15" fill="${fill}" stroke="#fff" stroke-width="2.5"/><text y="4.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="${fill === '#0E1E26' ? '#EDE5D3' : '#0E1E26'}">${glyph}</text></g>`;
   return `<svg viewBox="0 0 380 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="g" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0v38" fill="none" stroke="currentColor" stroke-opacity=".07"/></pattern></defs><rect width="380" height="200" fill="url(#g)"/>
@@ -532,8 +610,8 @@ function mapSvg(o, view) {
     <path d="M0 140h380M120 0v200M260 0v200M0 70h380" stroke="currentColor" stroke-opacity=".1" stroke-width="9"/>
     <text x="300" y="190" font-family="IBM Plex Sans Arabic,sans-serif" font-size="11" fill="currentColor" fill-opacity=".45">${S.lang === 'ar' ? 'المعادي' : 'Maadi'}</text>
     <path id="leg1" d="${(o.si || 0) === 1 ? LEG12 : LEG1}" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6" stroke-opacity="${view === 'cgo' || view === 'cpick' ? '.6' : '0'}"/>
-    <path id="leg2" d="${o.split ? LEG2B : LEG2}" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6" stroke-opacity="${view === 'cdrop' || (view === 'clinic' && after) ? '.6' : '0'}"/>
-    ${showPick ? (o.split ? pin(168, 112, (o.si || 0) === 0 ? '#EDE5D3' : '#C9D2D6', '1') + pin(238, 150, '#EDE5D3', '2') : pin(168, 112, '#EDE5D3', 'P')) : ''}${showClinic ? pin(330, 52, '#0E1E26', '+') : ''}
+    <path id="leg2" d="${isSplit(o) ? LEG2B : LEG2}" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6" stroke-opacity="${view === 'cdrop' || (view === 'clinic' && after) ? '.6' : '0'}"/>
+    ${showPick ? (isSplit(o) ? pin(168, 112, (o.si || 0) === 0 ? '#EDE5D3' : '#C9D2D6', '1') + pin(238, 150, '#EDE5D3', '2') : pin(168, 112, '#EDE5D3', 'P')) : ''}${showClinic ? pin(330, 52, '#0E1E26', '+') : ''}
     ${hasC ? `<g id="cour"><circle r="12" fill="#2F8F5B" fill-opacity=".25"><animate attributeName="r" values="10;18;10" dur="2s" repeatCount="indefinite"/></circle><circle r="8" fill="#0E1E26" stroke="#fff" stroke-width="3"/></g>` : ''}</svg>`;
 }
 function placeCourier(o) {
@@ -542,42 +620,74 @@ function placeCourier(o) {
   const pt = p.getPointAtLength(p.getTotalLength() * Math.min(1, after ? o.prog || 0 : o.atStop ? 1 : o.cprog || 0)); c.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
   const e = document.getElementById('eta'); if (e) e.textContent = S.route === 'cgo' ? Math.max(1, etaMin(o) - 25) : etaMin(o);
 }
-const stopKey = (o) => (o.stops ? o.stops[o.si || 0] : o.backup ? 'b' : 'p');
+const stopKey = (o) => (o.stops || stopsOf(o))[o.si || 0] || 'p';
 const pk = (o) => PICK[stopKey(o)];
-const stopReady = (o) => (o.split && stopKey(o) === 'b' ? !!o.p2?.ready : !!o.ready);
-const mineIdx = (o) => o.items.map((_, i) => i).filter((i) => !(o.split || o.na || []).includes(i));
-const myItems = (o) => mineIdx(o).map((i) => o.items[i]);
-const mySub = (o) => r2(myItems(o).reduce((a, c) => a + BY[c.pid].vs[c.vi].price * c.qty, 0));
-const handedP = (o) => ['picked', 'onway', 'arrived', 'delivered'].includes(o.status) || (!!o.split && (o.si || 0) >= 1);
-const firstKm = (o) => PICK[o.split ? 'p' : o.backup ? 'b' : 'p'].km, lastDrop = (o) => PICK[o.split ? 'b' : o.backup ? 'b' : 'p'].drop, totalKm = (o) => r2(firstKm(o) + (o.split ? 1.8 : 0) + lastDrop(o));
+const stopReady = (o) => !!(o.rdy || {})[stopKey(o)];
+const mineIdx = (o, k = meS()) => o.items.map((_, i) => i).filter((i) => gv(o, k)[i] > 0);
+const myItems = (o, k = meS()) => mineIdx(o, k).map((i) => ({ ...o.items[i], qty: gv(o, k)[i] }));
+const mySub = (o, k = meS()) => r2(myItems(o, k).reduce((a, c) => a + BY[c.pid].vs[c.vi].price * c.qty, 0));
+const valOf = (o, k) => { const g = gv(o, k), arr = sum(g) ? g : draftOf(o, k); return r2(o.items.reduce((a, c, i) => a + BY[c.pid].vs[c.vi].price * (arr[i] || 0), 0)); };
+const handedP = (o, k = meS()) => { const st = o.stops || stopsOf(o), ix = st.indexOf(k); return ['picked', 'onway', 'arrived', 'delivered'].includes(o.status) || (!!o.courier && ix >= 0 && (o.si || 0) > ix); };
+const firstKm = (o) => PICK[(o.stops || stopsOf(o))[0] || 'p'].km, lastDrop = (o) => { const st = o.stops || stopsOf(o); return PICK[st[st.length - 1] || 'p'].drop; }, totalKm = (o) => r2(firstKm(o) + (isSplit(o) ? 1.8 : 0) + lastDrop(o));
 function confirmStop(o) { if ((o.si || 0) < o.stops.length - 1) { o.si = (o.si || 0) + 1; o.atStop = false; o.cprog = 0; o.moving = !o.courier.me; o.stopAt = 0; } else { o.atStop = false; setStatus(o, 'picked'); } save(); }
 const cfee = (o) => (o.type === 'urgent' ? 55 : 40);
 const cname = (o) => (o.courier?.me ? (S.lang === 'ar' ? 'محمود علي' : 'Mahmoud Ali') : (S.lang === 'ar' ? 'كريم سمير' : 'Karim Samir'));
 const etaMin = (o) => Math.max(1, Math.round(['assigned', 'atpickup'].includes(o.status) ? (o.atStop ? 0 : (1 - (o.cprog || 0)) * 10) + ((o.stops || [1]).length - 1 - (o.si || 0)) * 6 + 25 : (1 - (o.prog || 0)) * 25));
 const myJob = () => S.orders.find((o) => o.courier?.me && !['delivered'].includes(o.status));
 const myOffer = () => S.orders.find((o) => o.status === 'accepted' && !o.courier && o.offerMe);
-function assign(o, me) { o.courier = { me }; o.offerMe = false; o.cprog = 0; o.prog = 0; o.si = 0; o.atStop = false; o.stops = o.split ? ['p', 'b'] : [o.backup ? 'b' : 'p']; o.moving = !me; o.tAssign = Date.now() / 1000; setStatus(o, 'assigned'); }
-function roleHome() { return S.role === 'supplier' ? 'sorders' : S.role === 'courier' ? 'chome' : 'home'; }
+function assign(o, me) { o.courier = { me }; o.offerMe = false; o.cprog = 0; o.prog = 0; o.si = 0; o.atStop = false; o.stops = stopsOf(o); o.moving = !me; o.tAssign = Date.now() / 1000; setStatus(o, 'assigned'); }
+function roleHome() { return isSup() ? 'sorders' : S.role === 'courier' ? 'chome' : 'home'; }
 function invoice(o) {
   return `<section class="card" style="display:flex;flex-direction:column;gap:8px"><div class="line"><span class="b">${t('invoice')}</span><span class="sm muted">${t('invNo')} <span class="n">${o.inv}</span></span></div>
-  ${o.items.map((c) => { const p = BY[c.pid], v = p.vs[c.vi]; return `<div class="line sm"><span>${esc(title(p, v))}<br><span class="muted"><span class="n">${c.qty}</span> × ${money(v.price)}</span></span><span class="b">${money(r2(v.price * c.qty))}</span></div>`; }).join('')}
-  <div class="line sm"><span class="muted">${t('fee')}</span><span>${o.fee ? money(o.fee) : t('free')}</span></div><div class="line b" style="border-top:1px solid var(--line);padding-top:6px"><span>${t('paidTotal')}</span><span>${money(o.total)}</span></div></section>`;
+  ${o.items.map((c, i) => { const p = BY[c.pid], v = p.vs[c.vi], q = c.qty - ((o.short || [])[i] || 0); return q ? `<div class="line sm"><span>${esc(title(p, v))}<br><span class="muted"><span class="n">${q}</span> × ${money(v.price)}</span></span><span class="b">${money(r2(v.price * q))}</span></div>` : ''; }).join('')}
+  <div class="line sm"><span class="muted">${t('fee')}</span><span>${o.fee ? money(o.fee) : t('free')}</span></div>${o.refund ? `<div class="line sm"><span class="muted">${t('c_refund')}</span><span>− ${money(o.refund)}</span></div>` : ''}<div class="line b" style="border-top:1px solid var(--line);padding-top:6px"><span>${t('paidTotal')}</span><span>${money(r2(o.total - (o.refund || 0)))}</span></div>${o.payInfo ? `<div class="line sm"><span class="muted">${t('method')}</span><span class="en">${esc(o.payInfo)}</span></div>` : ''}</section>`;
 }
 
+const cidx = (o) => ({ payreview: 0, awaiting: 1, accepted: 1, assigned: 2, atpickup: 2, picked: 3, onway: 3, arrived: 4, delivered: 5 })[o.status] ?? 1;
+const clabel = (o) => (o.status === 'cancelled' ? t('c_cancel') : t([o.status === 'payreview' ? 'c_payrev' : 'paid', 'c_prep', 's_assigned', 's_onway', 's_arrived', 's_delivered'][cidx(o)]));
 const now = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
 const code = () => 'DZ-' + Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
+const SK = ['p', 'b'];
+const isSup = () => S.role === 'supplier' || S.role === 'supplier2';
+const meS = () => (S.role === 'supplier2' ? 'b' : 'p');
+const sum = (a) => (a || []).reduce((x, y) => x + y, 0);
+const gv = (o, k) => (o.give && o.give[k]) || o.items.map(() => 0);
+const stopsOf = (o) => SK.filter((k) => sum(gv(o, k)) > 0);
+const isSplit = (o) => (o.stops || stopsOf(o)).length > 1;
+const remFor = (o, k) => o.items.map((c, i) => c.qty - (k === 'b' ? gv(o, 'p')[i] : 0));
+const draftOf = (o, k) => { o.draft = o.draft || {}; if (!o.draft[k]) o.draft[k] = remFor(o, k); return o.draft[k]; };
+function respond(o, k, arr) {
+  const n = Date.now() / 1000; o.give = o.give || {}; o.give[k] = arr; o.tGive = o.tGive || {}; o.tGive[k] = n;
+  if (k === 'p') {
+    const rem = remFor(o, 'b');
+    if (!sum(rem)) { o.stage = ''; o.short = o.items.map(() => 0); setStatus(o, 'accepted'); return; }
+    o.stage = 'b'; o.until = n + 40; o.auto = n + 10; o.times.moved = now();
+    if (!S.recvs.b) { o.declined = { ...(o.declined || {}), b: true }; return respond(o, 'b', o.items.map(() => 0)); }
+    save(); return;
+  }
+  o.stage = ''; o.short = o.items.map((c, i) => c.qty - gv(o, 'p')[i] - arr[i]);
+  const price = (i) => BY[o.items[i].pid].vs[o.items[i].vi].price;
+  if (!sum(gv(o, 'p')) && !sum(arr)) { o.refund = o.total; setStatus(o, 'cancelled'); return; }
+  if (sum(o.short)) o.refund = r2(o.short.reduce((a, q, i) => a + price(i) * q, 0));
+  setStatus(o, 'accepted');
+}
 function setStatus(o, s) { o.status = s; o.times[s] = now(); o.at = Date.now() / 1000; if (s === 'delivered') o.inv = 'INV-2026-' + String(1000 + S.orders.length).padStart(6, '0'); save(); }
 setInterval(() => {
   const n = Date.now() / 1000, DT = 0.5; let changed = false, moved = null;
   for (const o of S.orders) {
-    const bot = S.role !== 'supplier';
-    if (o.status === 'awaiting' && n >= o.auto && (o.backup || bot)) { setStatus(o, 'accepted'); if (S.role === 'clinic') toast(t('accepted')); changed = true; }
-    else if (o.status === 'awaiting' && !o.backup && n >= o.until) { o.backup = true; o.until = n + 20; o.auto = n + 8; changed = true; }
-    if (['accepted', 'assigned', 'atpickup'].includes(o.status) && !o.ready && !o.issue && n - (o.tAcc || o.at) > 8 && (o.backup || bot)) { o.ready = true; o.times.ready = now(); changed = true; }
+    const human = isSup() ? meS() : '';
+    if (o.status === 'payreview' && n >= o.payAt) { o.times.paid = now(); o.times.awaiting = now(); o.until = n + 40; o.auto = n + 14; o.at = n; setStatus(o, 'awaiting'); if (!S.recvs.p) { o.declined = { p: true }; respond(o, 'p', o.items.map(() => 0)); } if (S.role === 'clinic') toast(t('payOk')); changed = true; }
+    if (o.status === 'awaiting' && o.stage) {
+      const k = o.stage;
+      if (!isSup() && n >= o.auto) { respond(o, k, remFor(o, k)); changed = true; }
+      else if (n >= o.until) { o.declined = { ...(o.declined || {}), [k]: true }; respond(o, k, o.items.map(() => 0)); changed = true; }
+    }
+    for (const k of SK) {
+      o.rdy = o.rdy || {};
+      if (sum(gv(o, k)) && !o.rdy[k] && human !== k && !isSup() && !o.issue && o.status !== 'cancelled' && n - ((o.tGive || {})[k] || n) > 8) { o.rdy[k] = true; o.times.ready = now(); changed = true; }
+    }
     if (o.status === 'accepted' && !o.tAcc) o.tAcc = n;
-    if (o.p2 && !o.p2.acc && n - o.p2.at > 6) { o.p2.acc = true; changed = true; }
-    if (o.p2 && o.p2.acc && !o.p2.ready && n - o.p2.at > 14) { o.p2.ready = true; changed = true; }
-    if (o.status === 'accepted' && !o.courier && (!o.split || o.p2?.acc)) {
+    if (o.status === 'accepted' && !o.courier) {
       const free = S.cOnline && !myJob();
       if (free) { if (!o.offerMe) { o.offerMe = true; changed = true; }
         if (S.role === 'courier') { if (!o.offerUntil) o.offerUntil = n + 30; if (n >= o.offerUntil) { assign(o, false); changed = true; } }
@@ -611,16 +721,34 @@ function renderResults() {
   box.innerHTML = hits.length ? `<p class="sm muted" style="margin:0 0 8px"><span class="n">${hits.length}</span> ${t('products')}</p><div class="plist">${hits.slice(0, 60).map(card).join('')}</div>` : `<div class="card muted" style="text-align:center">${t('noRes')}</div>`;
 }
 
+const PAYF = {};
+const DZ_WAL = '0100 555 0199', DZ_IPA = '0100 555 0199';
+const digits = (v) => (v || '').replace(/\D/g, '');
+const brand = (v) => { const d = digits(v); return !d ? '' : /^(507803|9818)/.test(d) ? 'Meeza' : /^4/.test(d) ? 'Visa' : /^(5[1-5]|2[2-7])/.test(d) ? 'Mastercard' : ''; };
+const luhn = (d) => { let x = 0; for (let i = 0; i < d.length; i++) { let n = +d[d.length - 1 - i]; if (i % 2) { n *= 2; if (n > 9) n -= 9; } x += n; } return x % 10 === 0; };
+function payCheck() {
+  const f = PAYF;
+  if (S.pay === 'card') {
+    const d = digits(f.pnum); if (d.length < 15 || d.length > 19 || !luhn(d)) return t('eNum');
+    if (!(f.pname || '').trim()) return t('eName');
+    const m = /^(\d{2})\/(\d{2})$/.exec(f.pexp || ''); if (!m || +m[1] < 1 || +m[1] > 12) return t('eExp');
+    const nowD = new Date(), y = 2000 + +m[2]; if (y < nowD.getFullYear() || (y === nowD.getFullYear() && +m[1] < nowD.getMonth() + 1)) return t('eExpOld');
+    if (!/^\d{3,4}$/.test(f.pcvv || '')) return t('eCvv');
+    f.info = `${brand(d) || 'Card'} •••• ${d.slice(-4)}`; return '';
+  }
+  f.info = S.pay === 'wallet' ? t('wallet') : 'InstaPay'; f.ref = f.ref || code(); return '';
+}
 let lastRoute = '';
 function render() {
   const app = document.getElementById('app'), mode = isDark() ? 'dark' : 'light'; app.dataset.mode = mode; document.getElementById('screen').dataset.mode = mode; document.body.style.colorScheme = mode;
   document.getElementById('screen').dataset.bar = ['splash', 'home', 'cat', 'search', 'sorders', 'sstock', 'scat', 'searn', 'saccount', 'chome', 'ctrips', 'cprofile'].includes(S.route) ? 'navy' : '';
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
   const oldMain = document.querySelector('#view .main'), keep = lastRoute === S.route && oldMain ? oldMain.scrollTop : 0;
+  const vw = document.getElementById('view'); vw.classList.toggle('enter', lastRoute !== S.route);
   document.getElementById('view').innerHTML = V[S.route]();
   const newMain = document.querySelector('#view .main'); if (newMain && keep) newMain.scrollTop = keep;
   lastRoute = S.route;
-  document.getElementById('roles').innerHTML = S.route === 'splash' || S.route === 'login' || S.route === 'otp' ? '' : `<div class="roles" role="group" aria-label="role">${[['clinic', 'rClinic'], ['supplier', 'rSupplier'], ['courier', 'rCourier']].map(([r, k]) => `<button data-rs="${r}" aria-pressed="${S.role === r}">${t(k)}</button>`).join('')}</div>`;
+  document.getElementById('roles').innerHTML = S.route === 'splash' || S.route === 'login' || S.route === 'otp' ? '' : `<div class="roles" role="group" aria-label="role">${[['clinic', 'rClinic'], ['supplier', 'rSupplier'], ['supplier2', 'rSupplier2'], ['courier', 'rCourier']].map(([r, k]) => `<button data-rs="${r}" aria-pressed="${S.role === r}">${t(k)}</button>`).join('')}</div>`;
   if (S.route === 'search') { renderResults(); const i = document.getElementById('q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
   if (S.route === 'cat') renderCat();
   if (S.route === 'sstock' || S.route === 'scat') renderStock();
@@ -628,9 +756,19 @@ function render() {
   if (S.route === 'cpick') drawQR();
 }
 
-document.addEventListener('input', (e) => { if (e.target.id === 'q') { S.q = e.target.value; renderResults(); } if (e.target.id === 'cq') { S.cq = e.target.value; renderCat(); } if (e.target.id === 'sq') { S.sq = e.target.value; renderStock(); } if (e.target.id === 'scq') { S.scq = e.target.value; renderStock(); } });
-document.addEventListener('change', (e) => { if (e.target.id === 'cphoto' && e.target.files[0]) { S.photo = URL.createObjectURL(e.target.files[0]); const i = document.getElementById('cimg'); i.src = S.photo; i.style.display = 'block'; } });
-document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'otp') document.querySelector('[data-a=verify]')?.click(); });
+document.addEventListener('input', (e) => {
+  const id = e.target.id;
+  if (['pnum', 'pname', 'pexp', 'pcvv', 'pwal', 'pipa'].includes(id)) {
+    let v = e.target.value;
+    if (id === 'pnum') { v = digits(v).slice(0, 19).replace(/(\d{4})(?=\d)/g, '$1 '); const b = document.getElementById('pbrand'); if (b) b.textContent = brand(v); }
+    if (id === 'pexp') { const d = digits(v).slice(0, 4); v = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d; }
+    if (id === 'pcvv') v = digits(v).slice(0, 4);
+    if (id === 'pwal') v = digits(v).slice(0, 11);
+    if (id === 'pname') v = v.toUpperCase();
+    if (v !== e.target.value) e.target.value = v; PAYF[id] = v; const er = document.getElementById('perr'); if (er) er.textContent = ''; return;
+  } if (e.target.id === 'q') { S.q = e.target.value; renderResults(); } if (e.target.id === 'cq') { S.cq = e.target.value; renderCat(); } if (e.target.id === 'sq') { S.sq = e.target.value; renderStock(); } if (e.target.id === 'scq') { S.scq = e.target.value; renderStock(); } });
+document.addEventListener('change', (e) => { if (e.target.id === 'ptr' && e.target.files[0]) { PAYF.proof = URL.createObjectURL(e.target.files[0]); return render(); } if (e.target.id === 'cphoto' && e.target.files[0]) { S.photo = URL.createObjectURL(e.target.files[0]); const i = document.getElementById('cimg'); i.src = S.photo; i.style.display = 'block'; } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'otp') document.querySelector('[data-a=verify]')?.click(); if (e.key === 'Enter' && e.target.id === 'p3') document.querySelector('[data-a=p3ok]')?.click(); });
 document.addEventListener('click', (e) => {
   const el = e.target.closest('button,[data-p]'); if (!el) return; const d = el.dataset;
   if (d.go) return go(d.go, d.go === 'search' ? {} : {});
@@ -654,12 +792,12 @@ document.addEventListener('click', (e) => {
   if (d.ssub !== undefined) { S.ssub = d.ssub; return render(); }
   if (d.sf !== undefined) { S.sf = d.sf; return render(); }
   if (d.off) { const k = d.off + ':' + d.i; if (S.off[k]) delete S.off[k]; else S.off[k] = true; save(); el.setAttribute('aria-checked', !S.off[k]); const c = document.getElementById('offn'); if (c) c.textContent = Object.keys(S.off).length; if (S.route === 'scat') renderStock(); return; }
-  if (d.pk) { const o = find(d.pk); o.packed = o.packed || []; o.packed[+d.i] = !o.packed[+d.i]; save(); return render(); }
-  if (d.av) { const o = find(d.av), i = +d.i; o.na = o.na || []; o.na = o.na.includes(i) ? o.na.filter((x) => x !== i) : [...o.na, i]; save(); return render(); }
-  if (d.acc) { const o = find(d.acc), na = o.na || []; if (na.length) { o.split = na; o.p2 = { at: Date.now() / 1000 }; toast(t('partSent')); } setStatus(o, 'accepted'); return render(); }
-  if (d.dec) { const o = find(d.dec); o.declinedByMe = true; o.backup = true; o.until = Date.now() / 1000 + 20; o.auto = Date.now() / 1000 + 8; save(); toast(t('declined')); return render(); }
-  if (d.rdy) { const o = find(d.rdy); o.ready = true; o.times.ready = now(); save(); return render(); }
-  if (d.fix) { const o = find(d.fix); o.issue = ''; o.ready = true; save(); return render(); }
+  if (d.pk) { const o = find(d.pk), k = meS(); o.packed = o.packed && !Array.isArray(o.packed) ? o.packed : {}; o.packed[k] = o.packed[k] || []; o.packed[k][+d.i] = !o.packed[k][+d.i]; save(); return render(); }
+  if (d.dq) { const o = find(d.dq), i = +d.i, k = meS(), dr = draftOf(o, k), rem = remFor(o, k); dr[i] = Math.max(0, Math.min(rem[i], dr[i] + +d.d)); save(); return render(); }
+  if (d.acc) { const o = find(d.acc), k = meS(), dr = draftOf(o, k).slice(), part = sum(dr) < sum(remFor(o, k)); respond(o, k, dr); if (part) toast(k === 'p' ? t('partSent') : t('partSentB')); return render(); }
+  if (d.dec) { const o = find(d.dec), k = meS(); o.declined = { ...(o.declined || {}), [k]: true }; respond(o, k, o.items.map(() => 0)); toast(k === 'p' ? t('declined') : t('declinedB')); return render(); }
+  if (d.rdy) { const o = find(d.rdy); o.rdy = o.rdy || {}; o.rdy[meS()] = true; o.times.ready = now(); save(); return render(); }
+  if (d.fix) { const o = find(d.fix); o.issue = ''; o.rdy = o.rdy || {}; o.rdy[meS()] = true; save(); return render(); }
   if (d.chk) { const o = S.orders.find((x) => x.code === S.oc), k = o.code + ':' + (o.si || 0); const c = (S.chk[k] = S.chk[k] || {}); c[d.chk] = !c[d.chk]; return render(); }
   if (d.prob) { S.prob = d.prob; return render(); }
   switch (d.a) {
@@ -670,27 +808,31 @@ document.addEventListener('click', (e) => {
     case 'csim': { const o = S.orders.find((x) => x.code === S.oc); if (o.status === 'picked') setStatus(o, 'onway'); if (o.atStop) return render(); o.moving = !o.moving; save(); return render(); }
     case 'cshow': { const o = S.orders.find((x) => x.code === S.oc); o.moving = false; o.cprog = 1; o.atStop = true; if (o.status === 'assigned') setStatus(o, 'atpickup'); save(); return go('cpick'); }
     case 'csend': { const o = S.orders.find((x) => x.code === S.oc); o.issue = S.prob; S.prob = ''; save(); back(); return; }
-    case 'cresolve': { const o = S.orders.find((x) => x.code === S.oc); o.issue = ''; o.ready = true; save(); return render(); }
+    case 'cresolve': { const o = S.orders.find((x) => x.code === S.oc); o.issue = ''; o.rdy = o.rdy || {}; o.rdy[stopKey(o)] = true; save(); return render(); }
     case 'cpicked': { const o = S.orders.find((x) => x.code === S.oc); confirmStop(o); S.hist = []; return go(o.status === 'picked' ? 'cdrop' : 'cgo'); }
     case 'ccall': return toast(t('calling'));
     case 'callc': return toast(t('callingC'));
     case 'csupport': return toast(t('supportMsg'));
     case 'carr': { const o = S.orders.find((x) => x.code === S.oc); setStatus(o, 'arrived'); return go('cotp'); }
     case 'cdone': { const o = S.orders.find((x) => x.code === S.oc), v = document.getElementById('cotp').value.trim(); if (v !== o.otp) { document.getElementById('cerr').textContent = t('badOtp'); return; }
-      setStatus(o, 'delivered'); S.lastFee = cfee(o); S.trips.unshift({ day: new Date().toDateString(), area: 'maadi', fee: cfee(o), min: Math.round(firstKm(o) * 4 + (o.split ? 7 : 0) + lastDrop(o) * 7 + 6), time: now(), code: o.code }); S.photo = ''; save(); S.hist = []; return go('cdone'); }
+      setStatus(o, 'delivered'); S.lastFee = cfee(o); S.trips.unshift({ day: new Date().toDateString(), area: 'maadi', fee: cfee(o), min: Math.round(firstKm(o) * 4 + (isSplit(o) ? 7 : 0) + lastDrop(o) * 7 + 6), time: now(), code: o.code }); S.photo = ''; save(); S.hist = []; return go('cdone'); }
     case 'back': return back();
     case 'lang': S.lang = S.lang === 'ar' ? 'en' : 'ar'; save(); return render();
     case 'sendcode': S.phone = document.getElementById('ph').value; return go('otp');
-    case 'verify': { const v = document.getElementById('otp').value.trim(); if (v === '123456') { go(roleHome()); S.hist = []; return; } document.getElementById('err').textContent = t('badCode'); return; }
+    case 'verify': { const v = document.getElementById('otp').value.trim(); if (v === '123456') { if (S.role !== 'courier') { const ph = digits(S.phone); S.supAccess = ph.endsWith('0011') ? 'p' : ph.endsWith('0012') ? 'b' : ''; S.role = 'clinic'; save(); } go(roleHome()); S.hist = []; return; } document.getElementById('err').textContent = t('badCode'); return; }
     case 'addp': addToCart(S.pid, S.vi || 0, S.qty || 1); return;
     case 'reorder': { const o = S.orders[0]; o.items.forEach((c) => { const x = S.cart.find((y) => y.pid === c.pid && y.vi === c.vi); if (x) x.qty += c.qty; else S.cart.push({ ...c }); }); save(); return go('cart'); }
-    case 'pay': { el.disabled = true; el.textContent = t('paying'); setTimeout(() => {
+    case 'pay': { const err = payCheck(); document.getElementById('perr').textContent = err; if (err) return; return go('pay3ds'); }
+    case 'copynum': { try { navigator.clipboard.writeText((S.pay === 'wallet' ? DZ_WAL : DZ_IPA).replace(/\s/g, '')); } catch (e) {} return toast(t('copied')); }
+    case 'p3ok': { const i = document.getElementById('p3'); if (i && i.value.trim() !== '123456') { document.getElementById('p3err').textContent = t('badCode'); return; }
+      el.disabled = true; el.textContent = t('paying'); setTimeout(() => {
       const q = quote(S.cart, S.type), n = Date.now() / 1000;
-      const o = { code: code(), items: S.cart.map((c) => ({ ...c })), type: S.type, pay: S.pay, subtotal: q.subtotal, fee: q.fee, total: q.total, status: 'awaiting', times: { paid: now(), awaiting: now() }, at: n, until: n + 40, auto: n + 14, backup: false, otp: String(1000 + Math.floor(Math.random() * 9000)) }; if (!S.recv) Object.assign(o, { backup: true, until: n + 20, auto: n + 8 });
-      S.orders.unshift(o); S.cart = []; save(); go('track', { oc: o.code }); S.hist = []; }, 1400); return; }
+      const o = { code: PAYF.ref || code(), items: S.cart.map((c) => ({ ...c })), type: S.type, pay: S.pay, payInfo: PAYF.info, subtotal: q.subtotal, fee: q.fee, total: q.total, status: S.pay === 'card' ? 'awaiting' : 'payreview', payAt: n + 8, ref: PAYF.ref, stage: 'p', give: {}, rdy: {}, declined: {}, times: S.pay === 'card' ? { paid: now(), awaiting: now() } : { sent: now() }, at: n, until: n + 40, auto: n + 14, otp: String(1000 + Math.floor(Math.random() * 9000)) };
+      S.orders.unshift(o); if (o.status === 'awaiting' && !S.recvs.p) { o.declined.p = true; respond(o, 'p', o.items.map(() => 0)); }
+      S.cart = []; for (const k in PAYF) delete PAYF[k]; save(); S.hist = []; go('track', { oc: o.code }); S.hist = []; }, 1400); return; }
     case 'mode': S.theme = isDark() ? 'light' : 'dark'; save(); return render();
     case 'sup': S.role = 'supplier'; S.hist = []; return go('sorders');
-    case 'recv': S.recv = !S.recv; save(); return render();
+    case 'recv': S.recvs[meS()] = !S.recvs[meS()]; save(); return render();
     case 'nurse': S.nurse = !S.nurse; save(); return render();
     case 'logout': S.hist = []; return go('splash');
   }
@@ -701,6 +843,7 @@ const fit = () => { const k = Math.min(1, (innerHeight - 84) / 868, (innerWidth 
 addEventListener('resize', fit); addEventListener('load', fit); new ResizeObserver(fit).observe(document.body); fit();
 const tick = () => { const d = new Date(); document.getElementById('clock').textContent = (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); };
 tick(); setInterval(tick, 20000);
+window.__dz = { get S() { return S; }, go, render, P };
 render();
 }
 </script>
