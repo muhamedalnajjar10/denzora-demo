@@ -95,6 +95,28 @@ button{cursor:pointer}
 .line{display:flex;justify-content:space-between;gap:10px}
 .toast{position:absolute;inset-inline:18px;bottom:86px;background:var(--btn);color:var(--btnink);border-radius:14px;padding:12px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9;animation:up .25s ease}
 @keyframes up{from{transform:translateY(10px);opacity:0}}
+.aim{width:46px;height:46px;flex:none;border-radius:14px;border:0;background:#EDE5D3;color:#0E1E26;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.chat{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:90%;padding:10px 13px;border-radius:18px;font-size:14px;line-height:1.55}
+.bub.me{align-self:flex-start;background:var(--ink);color:var(--card);border-start-start-radius:6px}
+.bub.bot{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-start-end-radius:6px;width:90%}
+.bub.bot.typing{width:auto}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}
+.ail{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ail:first-of-type{border-top:0}
+.aiq{display:flex;align-items:center;gap:6px}.aiq button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:16px;line-height:1}
+.aibar{display:flex;gap:8px;align-items:center}
+.aibar input{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--app);padding:0 14px;font-size:15px;color:inherit;font-family:inherit}
+.micb{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--ink);color:var(--card);display:grid;place-items:center}
+.micb.rec{background:var(--bad);animation:ring 1.2s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(200,60,60,.45)}100%{box-shadow:0 0 0 16px rgba(200,60,60,0)}}
+.wave{display:flex;gap:3px;align-items:center;height:22px}.wave i{width:3px;border-radius:2px;background:var(--bad);animation:wv .9s infinite ease-in-out}
+.wave i:nth-child(2n){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}
+@keyframes wv{0%,100%{height:5px}50%{height:20px}}
+.chipx{border:1px solid var(--line);background:var(--app);border-radius:999px;padding:5px 11px;font-size:12.5px;color:inherit}
+.chipx[aria-pressed=true]{border-color:var(--ink);background:var(--sand);font-weight:700}
+
 .note{font-size:11px;color:var(--muted);text-align:center}
 .field{display:flex;flex-direction:column;gap:6px}
 .field input{height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
@@ -339,6 +361,17 @@ Object.assign(T.en, { tryStu:'Try a student account', tryNew:'Try a new number (
   addrT:'Delivery address', deliverHere:'Deliver to', change:'Change', gpsNow:'My current location', gpsSim:'GPS simulation', atHome:'I am at home', away:'I am away', saved:'Saved addresses', addAddr:'Add a new address', newAddr:'New address', saveAddr:'Save address', addrSaved:'Address saved', del:'Delete',
   lb_home:'Home', lb_work:'Work', lb_other:'Other', lb_gps:'Current location', awayT:'You are not at home now', awayTxt:'Deliver this order to where you are?', deliverHereBtn:'Deliver here', keepAddr:'No, keep', autoHere:'Set automatically to your current location',
   stuDelivery:'Delivery to your address', stuDeliveryTxt:'Today or tomorrow, by order size', myAddrs:'My addresses', manage:'Manage', toClinicT:'Opened your clinic?', toClinicTxt:'Switch to a clinic account. Your past orders stay with you.', toClinicBtn:'Switch to a clinic account', converted:'Your account is now a clinic account', arrivedAddr:'Arrived at address', student:'Student', fId:'Student ID photo (optional)', fIdHint:'Not required now. You will need it later for student discounts.', idT:'University ID', idNone:'No ID uploaded yet. Not required for now.', idUp:'Upload ID photo', idPending:'Under review', idSent:'ID sent for review' });
+
+Object.assign(T.ar, { aiT:'اطلب بالذكاء الاصطناعي', aiCardT:'اطلب بالكلام', aiCardTxt:'قول أو اكتب كل اللي محتاجه، وإحنا نجهزلك السلة.', aiHi:'قولّي أو اكتبلي محتاج إيه وأنا أحطه في الطلب. وتقدر تعدّل بالكلام: زوّد، قلّل، شيل، أو غيّر المقاس.', aiTry:'جرّب مثلاً:',
+  aiEx1:'اتنين علبة جوانتي نيترايل ميديم وتلاتة ماسك', aiEx2:'كمبوزيت وبوند وقطن', aiEx3:'نفس طلبي اللي فات',
+  aiPh:'اكتب طلبك هنا…', aiListen:'بسمعك… اتكلم وبعدين دوس على المايك', aiNoMic:'المايك مش متاح في المتصفح ده. اكتب طلبك في الخانة.', aiNoHear:'مسمعتش حاجة. جرّب تاني أو اكتب طلبك.', aiMicNo:'المايك مقفول. تقدر تكتب طلبك.', aiUpd:'تمام، ظبطت الطلب:', aiRemoved:'تمام، شيلته من الطلب.', aiOld:'نسخة قديمة من الطلب', aiErr:'حصلت مشكلة وأنا بفهم الطلب، فاستخدمت الفهم السريع.', aiFound:'تمام، جهزتلك', aiFound2:'راجعهم وعدّل لو حابب:', aiPick:'اختار النوع', aiAlt:'بدائل:',
+  aiMiss:'ملقتش ده في الكتالوج:', aiMissTip:'جرّب تكتبه بشكل تاني أو دوّر عليه.', aiNone:'ملقتش منتجات مطابقة. جرّب تكتب اسم المنتج أو الماركة، مثلاً: جوانتي نيترايل ميديم.', aiLast:'ده طلبك اللي فات، تحب نكرره؟', aiNoLast:'لسه معندكش طلبات قبل كده.',
+  aiAdd:'أضف للسلة', aiGo:'أضف واطلب على طول', aiAdded:'اتضافوا للسلة', aiDone:'اتضافوا للسلة ✓', aiNeedPick:'اختار النوع للمنتجات اللي عليها علامة الأول.', aiMic:'اطلب بصوتك', aiSend:'إرسال', search2:'دوّر' });
+Object.assign(T.en, { aiT:'Order with AI', aiCardT:'Order by voice', aiCardTxt:'Say or type everything you need, and we fill the cart.', aiHi:'Say or type what you need and I will put it in the order. You can edit by talking too: add, reduce, remove or change a size.', aiTry:'Try:',
+  aiEx1:'2 boxes nitrile gloves medium and 3 masks', aiEx2:'composite, bond and cotton', aiEx3:'Same as my last order',
+  aiPh:'Type your order…', aiListen:'Listening… speak, then tap the mic', aiNoMic:'The mic is not available in this browser. Type your order.', aiNoHear:'I heard nothing. Try again or type your order.', aiMicNo:'The mic is blocked. You can type your order.', aiUpd:'Done, order updated:', aiRemoved:'Done, removed from the order.', aiOld:'Earlier version of the order', aiErr:'Something went wrong understanding that, so the quick matcher was used.', aiFound:'Done, I prepared', aiFound2:'Review and edit if you like:', aiPick:'Choose a type', aiAlt:'Alternatives:',
+  aiMiss:'Not found in the catalog:', aiMissTip:'Try other words or search for it.', aiNone:'No matching products. Try the product or brand name, e.g. nitrile gloves medium.', aiLast:'This is your last order. Repeat it?', aiNoLast:'You have no past orders yet.',
+  aiAdd:'Add to cart', aiGo:'Add and check out', aiAdded:'Added to cart', aiDone:'Added to cart ✓', aiNeedPick:'Choose a type for the marked items first.', aiMic:'Order by voice', aiSend:'Send', search2:'Search' });
 const USERS0 = { '1000000001': { type: 'clinic' }, '1000000011': { type: 'clinic' }, '1000000012': { type: 'clinic' },
   '1000000002': { type: 'student', name: 'يوسف أحمد', nameEn: 'Youssef Ahmed', uni: 'جامعة عين شمس', year: '4', addrs: [{ id: 'h', lb: 'home', text: 'الحي السابع، مدينة نصر', textEn: '7th District, Nasr City' }], ad: 'h' } };
 const GPS_AWAY = { text: 'ميدان الحجاز، مصر الجديدة', textEn: 'Al-Hegaz Square, Heliopolis' }, GPS_HOME0 = { text: 'شارع عباس العقاد، مدينة نصر', textEn: 'Abbas El-Akkad St., Nasr City' };
@@ -386,6 +419,198 @@ function dlvCard() {
   const a = selAddr();
   return `${awayCard()}<div class="card" style="display:flex;gap:10px;align-items:center"><span>${svg(PIN)}</span><div style="flex:1"><div class="sm muted">${t('deliverHere')}</div><div class="b">${esc(t('lb_' + a.lb))}</div><div class="sm">${esc(atx(a))}</div>${a.id === 'gps' || (S.gpsAt === 'home' && a.lb === 'home') ? `<div class="sm muted">${t('autoHere')}</div>` : ''}</div><button class="link" data-go="addr">${t('change')}</button></div>`;
 }
+
+const SPK = '<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>', MIC = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', SEND = '<path d="m4 12 16-8-6 16-3-7z"/>';
+const aiN = (s) => String(s || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,،;؛+\n]/g, ' | ').replace(/[^\p{L}\p{N}#%.|\s-]/gu, ' ').replace(/\s+/g, ' ').trim();
+const aiW = (w) => (w.length > 4 && w.startsWith('ال') ? w.slice(2) : w);
+const AI_NUM = { 'واحد': 1, 'واحده': 1, 'وحده': 1, 'اتنين': 2, 'اثنين': 2, 'تلاته': 3, 'تلات': 3, 'ثلاثه': 3, 'ثلاث': 3, 'اربعه': 4, 'اربع': 4, 'خمسه': 5, 'خمس': 5, 'سته': 6, 'سبعه': 7, 'سبع': 7, 'تمانيه': 8, 'ثمانيه': 8, 'تسعه': 9, 'تسع': 9, 'عشره': 10, 'one': 1, 'two': 2, 'three': 3, 'four': 4, 'five': 5, 'six': 6, 'seven': 7, 'eight': 8, 'nine': 9, 'ten': 10 };
+const AI_DUAL = ['علبتين', 'كرتونتين', 'باكتين', 'عبوتين', 'كيسين', 'حتتين', 'قطعتين', 'ازازتين'];
+const AI_STOP = new Set(['عايز', 'عاوز', 'عايزه', 'محتاج', 'محتاجه', 'محتاجين', 'عايزين', 'ابعتلي', 'ابعت', 'هات', 'هاتلي', 'لو', 'سمحت', 'من', 'في', 'ممكن', 'بس', 'لي', 'ليا', 'نوع', 'حاجه', 'علبه', 'علب', 'كرتونه', 'كراتين', 'باكو', 'باكت', 'عبوه', 'قطعه', 'حته', 'كيس', 'ازازه', 'زجاجه', 'box', 'boxes', 'pack', 'packs', 'pcs', 'pieces', 'piece', 'please', 'i', 'need', 'want', 'of', 'some', 'the', 'a', 'me', 'get', 'send', 'برضه', 'يا', 'ده', 'دي', 'دول', 'كده', 'اطلب', 'اطلبلي', 'order', 'size', 'مقاس', 'لون', 'اسمها', 'اسمه', 'اللي', 'كمان', 'برضو', 'تاني', 'شويه', 'جديد']);
+const AI_SEP = new Set(['|', 'و', 'and', 'كمان', 'وكمان', 'ومعاهم', 'ومعاه', 'also', 'plus']);
+const AI_SIZE = { 'سمول': 'small', 'صغير': 'small', 'ميديم': 'medium', 'ميدم': 'medium', 'وسط': 'medium', 'لارج': 'large', 'كبير': 'large', 'ازرق': 'blue', 'شفاف': 'transparent', 'اصفر': 'yellow' };
+const AI_TR = { 'بوند': 'bond', 'بوندنج': 'bonding', 'اتشنج': 'etchant', 'نيترايل': 'nitrile', 'نيتريل': 'nitrile', 'لاتكس': 'latex', 'فانتا': 'fanta', 'بودره': 'powder', 'فاست': 'fast', 'ريجولر': 'regular' };
+const AI_SYN = [
+  [['جوانتي', 'جوانتيات', 'جونتي', 'جوانتيه', 'جلافز', 'جلوفز', 'قفاز', 'قفازات', 'gloves', 'glove'], ['gloves-121']],
+  [['ماسك', 'ماسكات', 'كمامه', 'كمامات', 'mask', 'masks'], ['face-shield-mask-122']],
+  [['كمبوزيت', 'كومبوزيت', 'كومبوزت', 'كمبوزت', 'composite'], ['composite-11']],
+  [['بوند', 'بوندنج', 'bond', 'bonding', 'اتش', 'اتشنج', 'etch', 'etchant'], ['acid-etch-bonding-agents-12']],
+  [['جلاس', 'ايونومر', 'gic', 'glass', 'ionomer'], ['glass-ionomer-cement-base-liner-13']],
+  [['بنج', 'تخدير', 'مخدر', 'anesthesia', 'anesthetic', 'topical'], ['gel-spray-anesthesia-222', 'anesthesia-carpule-223']],
+  [['ابره', 'ابر', 'needle', 'needles'], ['needles-314']],
+  [['سرنجه', 'سرنجات', 'syringe', 'syringes'], ['syringes-tips-165']],
+  [['فايل', 'فايلات', 'فايلز', 'مبارد', 'مبرد', 'files', 'file'], ['manual-files-23']],
+  [['روتاري', 'rotary'], ['rotary-files-636']],
+  [['جوتا', 'جاتا', 'gutta', 'بيركا', 'percha'], ['gutta-percha-635']],
+  [['بيبر', 'paper', 'points', 'اقماع'], ['paper-points-630']],
+  [['سيلر', 'sealer'], ['cement-sealant-25']],
+  [['قطن', 'شاش', 'cotton', 'gauze', 'رولز', 'rolls'], ['cotton-rolls-gauze-124']],
+  [['شفاط', 'ساكشن', 'ساليفا', 'ejector', 'ejectors', 'saliva'], ['saliva-ejectors-132']],
+  [['ماتريكس', 'ماتركس', 'matrix', 'اسافين', 'wedges', 'wedge'], ['matrix-materials-wedges-593']],
+  [['جينات', 'جينيت', 'جنيت', 'جينت', 'alginate', 'طبعه', 'طبعات', 'impression'], ['impression-material-36']],
+  [['تراي', 'ترايات', 'صواني', 'صينيه', 'tray', 'trays'], ['trays-2-609']],
+  [['برز', 'بير', 'فريزه', 'فرايز', 'bur', 'burs', 'diamond'], ['diamond-burs-2-257']],
+  [['كاربايد', 'carbide'], ['carbide-burs-stainless-burs-258']],
+  [['مطهر', 'ديتول', 'كحول', 'disinfectant', 'alcohol'], ['disinfectant-products-112']],
+  [['جاون', 'جاونات', 'gown', 'gowns'], ['surgical-gowns-159']],
+  [['خيط', 'خيوط', 'سوتشر', 'سوتر', 'suture', 'sutures'], ['sutures-2-657']],
+  [['مؤقت', 'تيمبوراري', 'temporary', 'كافيت', 'cavit'], ['temporary-fillings-600']],
+  [['mta'], ['mta-637']],
+  [['فلورايد', 'فلوريد', 'fluoride'], ['medication-fluoride-322']],
+  [['تبييض', 'بليتشنج', 'bleaching', 'whitening'], ['whitening-126']],
+  [['رابر', 'ربر', 'دام', 'rubber', 'dam'], ['isolation-material-595']],
+  [['اطباق', 'ارتيكيولاتنج', 'articulating'], ['articulating-products-607']],
+  [['مريله', 'مرايل', 'بيب', 'napkin', 'napkins', 'bib', 'bibs'], ['napkins-trays-123']],
+  [['اسمنت', 'سمنت', 'cement'], ['cements-37']],
+  [['بوست', 'بوستات', 'اوتاد', 'post', 'posts'], ['drill-posts-243']],
+  [['براكتس', 'بريكتس', 'brackets'], ['brackets-73']],
+  [['وايرز', 'واير', 'سلك', 'wire', 'wires'], ['wires-72']],
+  [['ريتراكشن', 'كورد', 'cord', 'retraction'], ['gingival-retractors-606']],
+  [['فلو', 'flow', 'flowable'], ['pits-fissure-sealent-644']],
+  [['ابليكيتور', 'ابليكاتور', 'مايكروبراش', 'applicator', 'applicators'], ['micro-applicators-681']],
+  [['ايديتا', 'edta', 'irrigation'], ['medication-irrigation-vitality-testers-130']],
+  [['بروفي', 'prophy'], ['cleaning-polishing-613']],
+  [['تلميع', 'polishing'], ['finishing-polishing-3-602']],
+];
+const AI_SYNM = {}; AI_SYN.forEach(([ws, subs]) => ws.forEach((w) => { AI_SYNM[aiN(w)] = subs; }));
+const AI_IDX = P.map((p) => ({ p, toks: new Set(aiN([p.en, p.ar, p.brand].join(' ')).split(' ').filter((w) => w.length > 2 && w !== '|').map(aiW)) }));
+const AI_NAMEW = new Set(); AI_IDX.forEach((x) => x.toks.forEach((w) => AI_NAMEW.add(w)));
+const aiKnown = (w) => !!(AI_SYNM[w] || AI_NUM[w] || AI_NAMEW.has(w) || AI_TR[w] || /^\d+$/.test(w));
+function aiSegs(text) {
+  const out = [[]];
+  aiN(text).split(' ').forEach((w0) => {
+    let w = aiW(w0); if (!w) return;
+    if (AI_SEP.has(w)) { if (out[out.length - 1].length) out.push([]); return; }
+    if (w.length >= 2 && w[0] === 'و' && !AI_SYNM[w] && (AI_SYNM[aiW(w.slice(1))] || AI_NUM[aiW(w.slice(1))] || (!aiKnown(w) && (aiKnown(aiW(w.slice(1))) || AI_STOP.has(aiW(w.slice(1))))))) { if (out[out.length - 1].length) out.push([]); w = aiW(w.slice(1)); }
+    out[out.length - 1].push(AI_TR[w] || AI_SIZE[w] || w);
+  });
+  return out.filter((s) => s.length);
+}
+function aiLine(seg) {
+  let qty = 0, kw = -1; const subs = new Set();
+  seg.forEach((w, i) => { if (AI_SYNM[w]) { AI_SYNM[w].forEach((s) => subs.add(s)); if (kw < 0) kw = i; } });
+  const words = seg.filter((w) => !AI_STOP.has(w));
+  if (!words.length) return null;
+  const scored = AI_IDX.map((x) => { let sc = subs.has(x.p.sub) ? 5 : 0; words.forEach((w) => { if (w.length > 2 && !/^\d+$/.test(w) && x.toks.has(w)) sc += 3; }); return { x, sc }; }).filter((r) => r.sc >= 3)
+    .sort((a, b) => b.sc - a.sc || (TOP.includes(b.x.p) ? 1 : 0) - (TOP.includes(a.x.p) ? 1 : 0) || Math.min(...a.x.p.vs.map((v) => v.price)) - Math.min(...b.x.p.vs.map((v) => v.price)));
+  if (!scored.length) return { miss: seg.filter((w) => !AI_STOP.has(w)).join(' ') };
+  const p = scored[0].x.p;
+  if (kw < 0) kw = seg.findIndex((w) => scored[0].x.toks.has(w));
+  seg.forEach((w, i) => { if (qty) return; if (AI_DUAL.includes(w)) qty = 2; else if (AI_NUM[w] && (i < kw || kw < 0)) qty = AI_NUM[w]; else if (/^\d+$/.test(w) && +w > 0 && +w <= 99 && i < kw) qty = +w; });
+  const vw = seg.filter((w, i) => i > kw || !/^\d+$/.test(w));
+  let vi = 0, best = 0;
+  p.vs.forEach((v, j) => { const lt = aiN(v.label).replace(/#/g, ' ').split(' ').filter(Boolean); const sc = lt.filter((t) => vw.includes(t) || vw.includes('#' + t)).length; if (sc > best) { best = sc; vi = j; } });
+  const alts = scored.slice(1).filter((r) => r.x.p.sub === p.sub).slice(0, 2).map((r) => r.x.p.id);
+  if (alts.length < 2) P.filter((q) => q.sub === p.sub && q.id !== p.id && !alts.includes(q.id)).slice(0, 2 - alts.length).forEach((q) => alts.push(q.id));
+  return { pid: p.id, vi, qty: qty || 1, need: p.vs.length > 1 && !best, alts };
+}
+function aiParse(text) {
+  const n = aiN(text);
+  if (/(نفس|زي).*(فات|فاتت|اخير|قبل)|last order|same as/.test(n)) {
+    const o = myOrders()[0]; if (!o) return { msg: t('aiNoLast'), lines: [] };
+    return { msg: t('aiLast'), lines: o.items.map((c) => ({ pid: c.pid, vi: c.vi, qty: c.qty, need: false, alts: [] })) };
+  }
+  const lines = [], miss = [];
+  aiSegs(text).forEach((s) => { const r = aiLine(s); if (!r) return; if (r.miss !== undefined) { if (r.miss) miss.push(r.miss); return; } const ex = lines.find((l) => l.pid === r.pid && l.vi === r.vi && !r.need); if (ex) ex.qty += r.qty; else lines.push(r); });
+  return { lines, miss };
+}
+let REC = null, SIMT = null, AIC = null, AID = null, AIDF = '';
+(async () => { try { if (window.claude && window.claude.use) {
+  const [c, d] = await Promise.all([window.claude.use('sample').catch(() => null), window.claude.use('dictation').catch(() => null)]); AIC = c; AID = d;
+  if (AID) { AID.onPartial(({ text }) => { if (!S.aiRec) return; S.aiLive = (AIDF + ' ' + text).trim(); aiLive(); });
+    AID.onFinal(({ text }) => { if (!S.aiRec) return; AIDF = (AIDF + ' ' + text).trim(); S.aiLive = AIDF; aiLive(); });
+    AID.onState(({ state }) => { if (state === 'idle' && S.aiRec) aiFinishRec(); }); }
+} } catch (e) {} })();
+function aiScroll() { requestAnimationFrame(() => { const m = document.querySelector('#view .main'); if (m) m.scrollTop = m.scrollHeight; }); }
+function aiDraft() { const M = (S.ai && S.ai.msgs) || []; for (let i = M.length - 1; i >= 0; i--) { const m = M[i]; if (m.who === 'bot' && !m.typing) return m.lines && m.lines.length && !m.done && !m.old ? m : null; } return null; }
+const aiAlts = (p) => P.filter((q) => q.sub === p.sub && q.id !== p.id).slice(0, 2).map((q) => q.id);
+function aiLocal(text, base) {
+  const cur = base ? base.lines.map((l) => ({ ...l })) : [];
+  const n = aiN(text);
+  if (cur.length && /^(شيل|شيلي|الغي|امسح|احذف|بلاش|مش عايز|remove|delete|cancel)/.test(n)) {
+    const r = aiParse(text.replace(/^\S+/, '')), drop = new Set(r.lines.map((l) => BY[l.pid].sub));
+    const left = cur.filter((l) => !drop.has(BY[l.pid].sub));
+    return { msg: left.length < cur.length ? t('aiRemoved') : t('aiNone'), lines: left };
+  }
+  const r = aiParse(text);
+  if (!cur.length) return r;
+  r.lines.forEach((l) => { const ex = cur.find((c) => c.pid === l.pid); if (ex) { ex.qty = l.qty; if (!l.need) { ex.vi = l.vi; ex.need = false; } } else cur.push(l); });
+  return { msg: r.msg || t('aiUpd'), lines: cur, miss: r.miss };
+}
+async function aiClaude(text, base) {
+  const cat = P.map((p, i) => `${i}|${p.en}|${p.ar}|${p.brand || ''}|${p.vs.length > 1 ? p.vs.map((v, j) => j + ':' + (v.label || '-')).join(';') : ''}`).join('\n');
+  const idx = (pid) => P.findIndex((p) => p.id === pid);
+  const cur = base ? base.lines.map((l) => ({ p: idx(l.pid), v: l.need ? null : l.vi, qty: l.qty })) : [];
+  const lo = myOrders()[0], last = lo ? lo.items.map((c) => ({ p: idx(c.pid), v: c.vi, qty: c.qty })) : [];
+  const prompt = `You are the ordering assistant inside Denzora, an app where dental clinics and dental students in Egypt order supplies. The user writes or speaks Egyptian Arabic or English; voice text may contain transcription mistakes.
+CATALOG (index|English name|Arabic name|brand|variants as index:label; empty means one variant):
+${cat}
+CURRENT ORDER (p = catalog index, v = variant index or null if not chosen yet): ${JSON.stringify(cur)}
+LAST PLACED ORDER (use only if the user asks to repeat it): ${JSON.stringify(last)}
+USER MESSAGE: """${text}"""
+Apply the user's message to the current order exactly as asked: add items, remove items, change quantities, change variants or replace items. Keep everything else unchanged. Use only catalog indexes and never invent products. For a generic request pick the best matching catalog product. If a product has several variants and the user did not say which, set v to null. Put any requested thing that is not in the catalog in "missing" using the user's words.
+Answer with JSON only: {"reply":"one short sentence in the user's language (Egyptian Arabic if they wrote Arabic) saying what you changed","items":[{"p":0,"v":null,"qty":1}],"missing":[]}. "items" is the FULL updated order.`;
+  const out = await AIC.json(prompt, { modelTier: 'default', cache: false });
+  if (!out || !Array.isArray(out.items)) throw new Error('bad');
+  const lines = [];
+  out.items.forEach((it) => { const p = P[+it.p]; if (!p) return; let v = it.v === null || it.v === undefined ? null : +it.v; if (!(v >= 0 && v < p.vs.length)) v = null; if (p.vs.length === 1) v = 0;
+    const qty = Math.max(1, Math.min(999, Math.round(+it.qty || 1))), ex = lines.find((l) => l.pid === p.id && l.vi === (v ?? 0));
+    if (ex) ex.qty += qty; else lines.push({ pid: p.id, vi: v ?? 0, qty, need: v === null, alts: aiAlts(p) }); });
+  return { say: String(out.reply || '').slice(0, 300), lines, miss: (Array.isArray(out.missing) ? out.missing : []).map((x) => String(x).slice(0, 60)).slice(0, 6) };
+}
+async function aiSend(text) {
+  text = (text || '').trim(); if (!text) return;
+  S.ai = S.ai || { msgs: [] }; const base = aiDraft();
+  S.ai.msgs.push({ who: 'me', text }); const bot = { who: 'bot', typing: true }; S.ai.msgs.push(bot); S.aiTxt = ''; render(); aiScroll();
+  let r = null, err = false;
+  if (AIC && !S.aiNoClaude) { try { r = await aiClaude(text, base); } catch (e) { if (e && (e.code === 'not_granted')) S.aiNoClaude = true; err = !(e && e.code === 'not_granted'); r = null; } }
+  if (!r) { await new Promise((res) => setTimeout(res, 500)); r = aiLocal(text, base); if (err) r.note = t('aiErr'); }
+  if (base && r.lines) base.old = true;
+  Object.assign(bot, r, { typing: false }); if (S.route === 'ai') { render(); aiScroll(); }
+}
+function aiLive() { const e = document.getElementById('ailive'); if (e) e.textContent = S.aiLive || '…'; }
+function aiStartRec() {
+  if (S.aiRec) return aiStopRec();
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (AID) {
+    AIDF = ''; S.aiLive = ''; S.aiRec = true;
+    AID.start().catch((e) => { S.aiRec = false; if (e && e.code === 'not_granted') S.micNo = true; toast(t(e && e.code === 'not_granted' ? 'aiMicNo' : 'aiNoMic')); render(); });
+    if (S.route !== 'ai') go('ai'); else render(); aiScroll(); return;
+  }
+  if (!SR) { if (S.route !== 'ai') go('ai'); toast(t('aiNoMic')); setTimeout(() => document.getElementById('aiin')?.focus(), 50); return; }
+  S.aiRec = true; S.aiLive = ''; if (S.route !== 'ai') go('ai'); else render(); aiScroll();
+  try {
+    REC = new SR(); REC.lang = S.lang === 'ar' ? 'ar-EG' : 'en-US'; REC.interimResults = true; REC.continuous = true;
+    REC.onresult = (e) => { S.aiLive = [...e.results].map((r) => r[0].transcript).join(' '); aiLive(); };
+    REC.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { S.aiRec = false; REC = null; toast(t('aiMicNo')); render(); } };
+    REC.onend = () => { if (S.aiRec) aiFinishRec(); };
+    REC.start();
+  } catch (e) { S.aiRec = false; REC = null; toast(t('aiNoMic')); render(); }
+}
+async function aiStopRec() {
+  if (AID && S.aiRec) { try { await AID.stop(); } catch (e) {} return aiFinishRec(); }
+  if (REC) { const r = REC; REC = null; try { r.stop(); } catch (e) {} }
+  aiFinishRec();
+}
+function aiFinishRec() {
+  if (!S.aiRec) return; S.aiRec = false; const tx = (S.aiLive || '').trim(); S.aiLive = ''; AIDF = '';
+  if (tx) aiSend(tx); else { toast(t('aiNoHear')); render(); }
+}
+function aiBot(m, mi) {
+  if (m.typing) return `<div class="bub bot typing"><span class="dots"><i></i><i></i><i></i></span></div>`;
+  if (m.old) return `<div class="bub bot" style="opacity:.6"><div class="sm muted">${t('aiOld')}</div><div class="sm">${(m.lines || []).map((l) => `<span class="n">${l.qty}</span>× ${esc(title(BY[l.pid], l.need ? null : BY[l.pid].vs[l.vi]))}`).join('<br>')}</div></div>`;
+  const L = m.lines || [], sum = r2(L.reduce((a, l) => a + BY[l.pid].vs[l.vi].price * l.qty, 0));
+  const head = (m.say ? esc(m.say) : m.msg) || (L.length ? `${t('aiFound')} <span class="n">${L.length}</span> ${t('items')}. ${t('aiFound2')}` : t('aiNone'));
+  const rows = L.map((l, li) => { const p = BY[l.pid], v = p.vs[l.vi], k = mi + ':' + li;
+    return `<div class="ail"><button data-p="${esc(p.id)}" data-vi="${l.vi}" style="all:unset;cursor:pointer;width:46px;height:46px;flex:none;border-radius:10px;background:var(--cream);display:grid;place-items:center;padding:3px">${art(p, v)}</button>
+    <div style="flex:1;min-width:0"><div class="b" style="font-size:13px;line-height:1.35">${esc(title(p, l.need ? null : v))}</div><div class="sm muted">${esc(sub2(p, v))} · ${money(v.price)}</div>
+    ${p.vs.length > 1 ? `<div class="sm" style="margin-top:4px;${l.need ? 'color:var(--warn);font-weight:700' : 'color:var(--muted)'}">${t('aiPick')}</div><div class="chips" style="flex-wrap:wrap;gap:5px;margin-top:3px">${p.vs.map((x, j) => `<button class="chipx en" data-aiv="${k}" data-j="${j}" aria-pressed="${!l.need && j === l.vi}">${esc(x.label || '—')}</button>`).join('')}</div>` : ''}
+    ${l.alts && l.alts.length && !m.done ? `<div class="sm muted" style="margin-top:5px">${t('aiAlt')} ${l.alts.map((a) => `<button class="chipx en" data-aip="${k}" data-pid="${esc(a)}" style="margin-inline-start:3px">${esc(BY[a].en.length > 26 ? BY[a].en.slice(0, 25) + '…' : BY[a].en)}</button>`).join('')}</div>` : ''}</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div class="aiq"><button data-aiq="${k}" data-d="-1" aria-label="-">−</button><span class="b n">${l.qty}</span><button data-aiq="${k}" data-d="1" aria-label="+">+</button></div><button class="link sm" style="color:var(--bad)" data-aix="${k}">${t('del')}</button></div></div>`; }).join('');
+  const miss = (m.miss || []).length ? `<div class="sm" style="margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--warnbg)"><span class="b">${t('aiMiss')}</span> ${m.miss.map((x) => `<button class="chipx" data-qq2="${esc(x)}">${esc(x)} · ${t('search2')}</button>`).join(' ')}<div class="muted" style="margin-top:4px">${t('aiMissTip')}</div></div>` : '';
+  const acts = L.length ? (m.done ? `<div class="pill ok" style="margin-top:8px">${t('aiDone')}</div>` : `<div class="line b" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line)"><span>${t('subtotal')}</span><span>${money(sum)}</span></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn" style="height:44px;font-size:14px" data-aiadd="${mi}">${svg(UI.cart)}${t('aiAdd')}</button><button class="btn ghost" style="height:44px;font-size:13px" data-aigo="${mi}">${t('aiGo')}</button></div><p id="aierr${mi}" class="sm" style="margin:6px 0 0;color:var(--warn)"></p>`) : '';
+  return `<div class="bub bot">${m.note ? `<div class="sm muted" style="margin-bottom:4px">${t('aiErr')}</div>` : ''}<div>${head}</div>${rows ? `<div style="margin-top:6px">${rows}</div>` : ''}${miss}${acts}</div>`;
+}
+function aiCard() { return `<button class="card" data-go="ai" style="display:flex;gap:12px;align-items:center;text-align:start;border:1.5px solid var(--ink)"><span style="width:44px;height:44px;flex:none;border-radius:12px;background:var(--ink);color:var(--card);display:grid;place-items:center">${svg(SPK)}</span><span style="flex:1"><span class="b" style="display:block">${t('aiCardT')}</span><span class="sm muted">${t('aiCardTxt')}</span></span><span style="color:var(--ink)">${svg(MIC)}</span></button>`; }
 const gpsBtn = (id) => `<button class="btn ghost" style="height:42px;font-size:13px" data-gpsfill="${id}">${svg(PIN)}${t('useGps')}</button>`;
 function stuAcc() { const a = acct();
   return `${topbar(t('nAcc'), false)}<div class="main"><div class="card" style="display:flex;gap:12px;align-items:center"><span style="width:48px;height:48px;border-radius:14px;background:var(--sand);display:grid;place-items:center">${svg(CAP)}</span><div><div class="b">${esc(aName())}</div><div class="sm muted">${t('student')} · ${esc(a.uni || '')}${a.year ? ' · ' + (a.year === 'i' ? t('yIntern') : t('yearN') + ' <span class="n">' + esc(a.year) + '</span>') : ''}</div></div></div>
@@ -397,7 +622,7 @@ function stuAcc() { const a = acct();
     <button class="link" style="color:var(--bad)" data-a="logout">${t('logout')}</button><p class="note">${t('demoData')}</p></div>${nav('account')}`;
 }
 
-function go(route, extra = {}) { if (S.route !== route || extra.pid) S.hist.push({ route: S.route, cat: S.cat, sub: S.sub, pid: S.pid, vi: S.vi, oc: S.oc }); Object.assign(S, { route }, extra); render(); document.getElementById('view').scrollTop = 0; }
+function go(route, extra = {}) { if (route !== 'ai' && typeof S !== 'undefined' && S.aiRec) { S.aiRec = false; try { REC && REC.abort(); } catch (e) {} REC = null; try { AID && AID.stop(); } catch (e) {} } if (S.route !== route || extra.pid) S.hist.push({ route: S.route, cat: S.cat, sub: S.sub, pid: S.pid, vi: S.vi, oc: S.oc }); Object.assign(S, { route }, extra); render(); document.getElementById('view').scrollTop = 0; }
 function back() { const h = S.hist.pop(); if (h) Object.assign(S, h); else S.route = ['login', 'otp'].includes(S.route) ? (S.route === 'otp' ? 'login' : 'splash') : S.route === roleHome() ? 'splash' : roleHome(); render(); }
 let toastT; function toast(msg) { document.querySelector('.toast')?.remove(); const d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = msg; document.getElementById('app').appendChild(d); clearTimeout(toastT); toastT = setTimeout(() => d.remove(), 2600); }
 
@@ -475,6 +700,12 @@ function card(p) {
 
 const V = {
 
+  ai: () => { const M = (S.ai && S.ai.msgs) || [];
+    return `${topbar(t('aiT'))}<div class="main"><div class="chat"><div class="bub bot"><div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--ink)">${svg(SPK)}</span><span>${t('aiHi')}</span></div></div>
+    ${M.map((m, i) => m.who === 'me' ? `<div class="bub me">${esc(m.text)}</div>` : aiBot(m, i)).join('')}</div></div>
+    <div class="foot">${S.aiRec ? `<div style="display:flex;gap:12px;align-items:center"><div style="flex:1;min-width:0"><div class="wave" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="sm muted" style="margin-top:4px">${t('aiListen')}</div><div id="ailive" class="b" style="font-size:14px;margin-top:2px">${esc(S.aiLive || '…')}</div></div><button class="micb rec" data-a="aistop" aria-label="${esc(t('aiMic'))}">${svg(MIC)}</button></div>`
+      : `<div class="aibar"><input id="aiin" placeholder="${esc(t('aiPh'))}" value="${esc(S.aiTxt || '')}" autocomplete="off"><button class="ib" data-a="aisend" aria-label="${esc(t('aiSend'))}">${svg(SEND)}</button><button class="micb" data-a="aimic" aria-label="${esc(t('aiMic'))}">${svg(MIC)}</button></div>`}</div>`; },
+
   acctype: () => `${topbar('')}<div class="main"><h2 style="margin:0;font-size:24px">${t('accQ')}</h2><p class="muted" style="margin:0">${t('accSub')}</p>
     ${[['clinic', CLIN, 'asClinic', 'asClinicTxt'], ['student', CAP, 'asStu', 'asStuTxt']].map(([k, ic, h, d]) => `<button class="card" data-acct="${k}" style="text-align:start;display:flex;gap:14px;align-items:center;padding:18px"><span style="width:48px;height:48px;border-radius:14px;background:var(--sand);display:grid;place-items:center;flex:none">${svg(ic)}</span><span style="flex:1"><span class="b" style="display:block;font-size:17px">${t(h)}</span><span class="sm muted">${t(d)}</span></span>${svg(S.lang === 'ar' ? '<path d="m15 18-6-6 6-6"/>' : '<path d="m9 18 6-6-6-6"/>')}</button>`).join('')}</div>`,
   regstu: () => `${topbar(t('regStuT'))}<div class="main"><label class="field">${t('fName')}<input id="rname" autocomplete="name"></label>
@@ -506,8 +737,9 @@ const V = {
   home: () => {
     const last = myOrders()[0];
     return `<div class="hero"><header class="top">${backBtn()}<img src="data:image/png;base64,${LOGO.mark}" alt="Denzora" style="width:40px;height:40px;border-radius:10px">${hdrWho()}<button class="ib" data-a="mode" aria-label="${esc(t('themeL'))}">${svg(isDark() ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' : '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>')}</button></header>
-    <div class="hs"><button class="search" data-go="search" style="text-align:start;width:100%">${svg(UI.search)}<span class="muted">${t('searchPh')}</span></button></div></div>
+    <div class="hs" style="display:flex;gap:8px"><button class="search" data-go="search" style="text-align:start;flex:1;min-width:0">${svg(UI.search)}<span class="muted">${t('searchPh')}</span></button><button class="aim" data-a="aimic" aria-label="${esc(t('aiMic'))}">${svg(MIC)}</button></div></div>
     <div class="main" style="padding-top:16px">
+    ${aiCard()}
     ${isStu() ? stuHome() : invHomeCard()}
     ${last ? `<section class="card" style="display:flex;align-items:center;gap:12px"><div style="flex:1"><div class="b" style="font-size:14px">${t('reorder')}</div><div class="sm muted"><span class="n">${last.code}</span> · <span class="n">${last.items.length}</span> ${t('items')} · ${money(last.total)}</div></div><button class="btn ghost" style="width:auto;height:40px;font-size:13px" data-a="reorder">${svg(UI.redo)}${t('again')}</button></section>` : ''}
     <section style="display:flex;flex-direction:column;gap:10px"><div class="h2"><h2>${t('cats')}</h2><button class="link" data-go="cats">${t('allCats')} (<span class="n">${DATA.c.length}</span>)</button></div>
@@ -533,7 +765,7 @@ const V = {
     <div class="foot"><button class="btn" data-a="addp" ${isOff(p.id, vi) ? 'disabled' : ''} style="justify-content:space-between"><span>${t('addCart')}</span><span>${money(r2(v.price * q))}</span></button></div>`;
   },
   cart: () => {
-    if (!S.cart.length) return `${topbar(t('nCart'), false)}<div class="main"><div class="card muted" style="text-align:center;padding:40px 18px">${t('cartEmpty')}</div><button class="btn ghost" data-go="cats">${t('nCats')}</button></div>${nav('cart')}`;
+    if (!S.cart.length) return `${topbar(t('nCart'), false)}<div class="main"><div class="card muted" style="text-align:center;padding:40px 18px">${t('cartEmpty')}</div>${aiCard()}<button class="btn ghost" data-go="cats">${t('nCats')}</button></div>${nav('cart')}`;
     if (isStu()) S.type = 'bulk'; const q = quote(S.cart, S.type);
     return `${topbar(t('nCart'), false)}<div class="main">${isStu() ? `<div class="card" style="display:flex;gap:10px;align-items:center">${svg(UI.box)}<div><div class="b">${t('stuDelivery')}</div><div class="sm muted">${t('stuDeliveryTxt')} · ${t('freeOver')}</div></div></div>` : `<div class="seg" role="radiogroup">
       <button class="opt" role="radio" aria-checked="${S.type === 'urgent'}" data-type="urgent"><span class="b">${svg(UI.bolt)} ${t('urgent')}</span><span class="sm muted">${t('urgentEta')}</span><span class="sm b">${money(80)}</span></button>
@@ -951,9 +1183,9 @@ document.addEventListener('input', (e) => {
     if (id === 'pwal') v = digits(v).slice(0, 11);
     if (id === 'pname') v = v.toUpperCase();
     if (v !== e.target.value) e.target.value = v; PAYF[id] = v; const er = document.getElementById('perr'); if (er) er.textContent = ''; return;
-  } if (e.target.id === 'q') { S.q = e.target.value; renderResults(); } if (e.target.id === 'cq') { S.cq = e.target.value; renderCat(); } if (e.target.id === 'sq') { S.sq = e.target.value; renderStock(); } if (e.target.id === 'scq') { S.scq = e.target.value; renderStock(); } });
+  } if (e.target.id === 'aiin') S.aiTxt = e.target.value; if (e.target.id === 'q') { S.q = e.target.value; renderResults(); } if (e.target.id === 'cq') { S.cq = e.target.value; renderCat(); } if (e.target.id === 'sq') { S.sq = e.target.value; renderStock(); } if (e.target.id === 'scq') { S.scq = e.target.value; renderStock(); } });
 document.addEventListener('change', (e) => { if (e.target.id === 'idup' && e.target.files[0]) { acct().idDoc = { name: e.target.files[0].name, st: 'pending' }; save(); toast(t('idSent')); return render(); } if (e.target.dataset && e.target.dataset.sbe !== undefined) { sBatches(meS(), S.spid, S.svi || 0)[+e.target.dataset.sbe].e = e.target.value; save(); return render(); } if (e.target.dataset && e.target.dataset.sbn !== undefined) { sBatches(meS(), S.spid, S.svi || 0)[+e.target.dataset.sbn].q = Math.max(0, parseInt(digits(e.target.value) || '0', 10)); save(); return render(); } if (e.target.dataset && e.target.dataset.lexp) { const o = S.orders.find((x) => x.code === e.target.dataset.lexp); lotsOf(o, meS(), +e.target.dataset.i)[+e.target.dataset.j].e = e.target.value; save(); return render(); } if (e.target.dataset && e.target.dataset.lotexp !== undefined) { const it = S.inv[S.ii], L = invLots(it), x = L.find((l) => l.e === e.target.dataset.lotexp && l.q > 0); if (x) { const y = L.find((l) => l !== x && l.e === e.target.value && l.q > 0); if (y) { y.q += x.q; x.q = 0; } else x.e = e.target.value; invSync(it); save(); } return render(); } if (e.target.id === 'invauto') { S.inv[S.ii].auto = e.target.checked; invAutoCheck(S.inv[S.ii]); save(); return render(); } if (e.target.id === 'ptr' && e.target.files[0]) { PAYF.proof = URL.createObjectURL(e.target.files[0]); return render(); } if (e.target.id === 'cphoto' && e.target.files[0]) { S.photo = URL.createObjectURL(e.target.files[0]); const i = document.getElementById('cimg'); i.src = S.photo; i.style.display = 'block'; } });
-document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'otp') document.querySelector('[data-a=verify]')?.click(); if (e.key === 'Enter' && e.target.id === 'p3') document.querySelector('[data-a=p3ok]')?.click(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'aiin') document.querySelector('[data-a=aisend]')?.click(); if (e.key === 'Enter' && e.target.id === 'otp') document.querySelector('[data-a=verify]')?.click(); if (e.key === 'Enter' && e.target.id === 'p3') document.querySelector('[data-a=p3ok]')?.click(); });
 document.addEventListener('click', (e) => {
   const el = e.target.closest('button,[data-p]'); if (!el) return; const d = el.dataset;
   if (d.go) return go(d.go, d.go === 'search' ? {} : {});
@@ -996,6 +1228,16 @@ document.addEventListener('click', (e) => {
   if (d.fix) { const o = find(d.fix); o.issue = ''; o.rdy = o.rdy || {}; o.rdy[meS()] = true; save(); return render(); }
   if (d.chk) { const o = S.orders.find((x) => x.code === S.oc), k = o.code + ':' + (o.si || 0); const c = (S.chk[k] = S.chk[k] || {}); c[d.chk] = !c[d.chk]; return render(); }
   if (d.prob) { S.prob = d.prob; return render(); }
+  if (d.aiex) return aiSend(t(d.aiex));
+  if (d.aiq || d.aiv || d.aip || d.aix) { const [mi, li] = (d.aiq || d.aiv || d.aip || d.aix).split(':').map(Number), m = S.ai.msgs[mi], l = m.lines[li]; if (m.done || m.old) return;
+    if (d.aiq) { l.qty = Math.max(1, Math.min(99, l.qty + +d.d)); }
+    if (d.aiv) { l.vi = +d.j; l.need = false; }
+    if (d.aip) { const old = l.pid; l.pid = d.pid; l.vi = 0; l.need = BY[d.pid].vs.length > 1; l.alts = [old, ...l.alts.filter((x) => x !== d.pid)].slice(0, 2); }
+    if (d.aix) m.lines.splice(li, 1);
+    return render(); }
+  if (d.aiadd || d.aigo) { const mi = +(d.aiadd || d.aigo), m = S.ai.msgs[mi]; if (m.done || m.old) return; if (m.lines.some((l) => l.need)) { document.getElementById('aierr' + mi).textContent = t('aiNeedPick'); return; }
+    m.lines.forEach((l) => cartAdd(l.pid, l.vi, l.qty)); m.done = true; save(); toast(t('aiAdded')); return go(d.aigo ? 'checkout' : 'cart'); }
+  if (d.qq2) return go('search', { q: d.qq2 });
   if (d.acct) { if (d.acct === 'student') return go('regstu'); S.conv = false; return go('regcli'); }
   if (d.kit) return go('kit', { kit: d.kit });
   if (d.kt) { S.kitOff = S.kitOff || {}; const k = S.kit + ':' + d.kt; if (S.kitOff[k]) delete S.kitOff[k]; else S.kitOff[k] = true; return render(); }
@@ -1020,6 +1262,9 @@ document.addEventListener('click', (e) => {
     case 'carr': { const o = S.orders.find((x) => x.code === S.oc); setStatus(o, 'arrived'); return go('cotp'); }
     case 'cdone': { const o = S.orders.find((x) => x.code === S.oc), v = document.getElementById('cotp').value.trim(); if (v !== o.otp) { document.getElementById('cerr').textContent = t('badOtp'); return; }
       setStatus(o, 'delivered'); S.lastFee = cfee(o); S.trips.unshift({ day: new Date().toDateString(), area: 'maadi', fee: cfee(o), min: Math.round(firstKm(o) * 4 + (isSplit(o) ? 7 : 0) + lastDrop(o) * 7 + 6), time: now(), code: o.code }); S.photo = ''; save(); S.hist = []; return go('cdone'); }
+    case 'aimic': return aiStartRec();
+    case 'aistop': return aiStopRec();
+    case 'aisend': { const i = document.getElementById('aiin'); return aiSend(i ? i.value : ''); }
     case 'stunum': { S.phone = '100 000 0002'; S.role = 'clinic'; S.supAccess = ''; if (!S.users['1000000002']) S.users['1000000002'] = JSON.parse(JSON.stringify(USERS0['1000000002'])); S.acctPh = '1000000002'; S.hintOff = false; save(); S.hist = []; go('home'); S.hist = []; return; }
     case 'newnum': { const n = '100' + String(100 + Math.floor(Math.random() * 800)) + String(1000 + Math.floor(Math.random() * 8000)); S.phone = n.slice(0, 3) + ' ' + n.slice(3, 6) + ' ' + n.slice(6); S.role = 'clinic'; S.supAccess = ''; S.newPh = n; save(); S.hist = []; return go('acctype'); }
     case 'hintoff': S.hintOff = true; return render();
@@ -1061,7 +1306,7 @@ document.addEventListener('click', (e) => {
     case 'sup': S.role = 'supplier'; S.hist = []; return go('sorders');
     case 'recv': S.recvs[meS()] = !S.recvs[meS()]; save(); return render();
     case 'nurse': S.nurse = !S.nurse; save(); return render();
-    case 'logout': S.hist = []; return go('splash');
+    case 'logout': S.ai = { msgs: [] }; S.hist = []; return go('splash');
   }
 });
 new MutationObserver(() => S.theme === 'auto' && render()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -1070,7 +1315,7 @@ const fit = () => { const k = Math.min(1, (innerHeight - 84) / 868, (innerWidth 
 addEventListener('resize', fit); addEventListener('load', fit); new ResizeObserver(fit).observe(document.body); fit();
 const tick = () => { const d = new Date(); document.getElementById('clock').textContent = (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); };
 tick(); setInterval(tick, 20000);
-window.__dz = { get S() { return S; }, go, render, P };
+window.__dz = { get S() { return S; }, go, render, P, aiParse };
 render();
 }
 </script>
